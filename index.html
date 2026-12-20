@@ -858,4 +858,521 @@ const gifts = [
   {
     day: 22,
     emoji: "📸",
-    title
+    title: "A memory",
+    description: "One of many memories I want to make with you.",
+    content: `
+      <p>I hope we get to make so many more memories together.</p>
+      <p>Every little moment with you means more to me than you know. I can't wait for all the memories we haven't made yet. ❤️</p>
+    `
+  },
+  {
+    day: 23,
+    emoji: "✨",
+    title: "Just for you",
+    description: "A little reminder of how special you are.",
+    content: `
+      <p>You deserve the entire world, baby.</p>
+      <p>I hope you never forget how special you are to me. You make my days better just by being in them, and I'm so incredibly lucky to have you.</p>
+      <p>I love you endlessly. ❤️</p>
+    `
+  },
+  {
+    day: 24,
+    emoji: "🎄",
+    title: "Christmas Eve",
+    description: "One more sleep until Christmas!",
+    content: `
+      <p>Merry Christmas Eve, my love!! 🎄</p>
+      <p>I wish I could spend tonight right next to you. I hope your Christmas is as lovely and special as you are.</p>
+      <p>Sending you the biggest hug and a million kisses. MWAH ❤️</p>
+    `
+  },
+  {
+    day: 25,
+    emoji: "❤️",
+    title: "Merry Christmas, baby!",
+    description: "Your final little Christmas surprise.",
+    content: `
+      <p>MERRY CHRISTMAS, MY LOVE!! ❤️🎄</p>
+      <p>I hope you have the most amazing Christmas ever. Thank you for making my life so much happier. You're genuinely one of the best things that's ever happened to me.</p>
+      <p>I love you so, so, so much, Leah. I wish I could be there to give you the biggest hug and kiss right now.</p>
+      <p>Merry Christmas, baby. MWAH MWAH MWAH ❤️❤️❤️</p>
+    `
+  }
+];
+
+
+/* NEW YORK TIME COUNTDOWNS AND UNLOCKS */
+
+function getUnlockTime(gift) {
+  const day = String(gift.day).padStart(2, "0");
+  return new Date(`2026-12-${day}T00:00:00-05:00`).getTime();
+}
+
+function isUnlocked(gift) {
+  return Date.now() >= getUnlockTime(gift);
+}
+
+function getCountdown(gift) {
+  const difference = getUnlockTime(gift) - Date.now();
+
+  if (difference <= 0) return "00d 00h 00m 00s";
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  return `${String(days).padStart(2, "0")}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+}
+
+
+/* LOCAL STORAGE */
+
+function getOpenedGifts() {
+  try {
+    return JSON.parse(localStorage.getItem("leahOpenedGifts") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function markGiftOpened(day) {
+  const opened = getOpenedGifts();
+
+  if (!opened.includes(day)) {
+    opened.push(day);
+    localStorage.setItem("leahOpenedGifts", JSON.stringify(opened));
+  }
+}
+
+
+/* FIRST-TIME GIFT BURST ANIMATION */
+
+function launchGiftBurst(card) {
+  const rect = card.getBoundingClientRect();
+  const originX = rect.left + rect.width / 2;
+  const originY = rect.top + rect.height / 2;
+  const symbols = ["❤️", "✨", "❄️", "♥", "⭐", "💖", "✧"];
+  const count = 28;
+
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement("span");
+    particle.className = "burst-particle";
+    particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const distance = 90 + Math.random() * 170;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance - 35;
+    const rot = (Math.random() - 0.5) * 260;
+    const scale = 0.8 + Math.random() * 0.8;
+
+    particle.style.left = `${originX}px`;
+    particle.style.top = `${originY}px`;
+    particle.style.fontSize = `${16 + Math.random() * 14}px`;
+    particle.style.setProperty("--tx", `${tx}px`);
+    particle.style.setProperty("--ty", `${ty}px`);
+    particle.style.setProperty("--rot", `${rot}deg`);
+    particle.style.setProperty("--sc", scale);
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 1300);
+  }
+}
+
+
+/* RENDER CALENDAR */
+
+const calendar = document.getElementById("calendar");
+
+function renderCalendar() {
+  calendar.innerHTML = "";
+
+  gifts.forEach(gift => {
+    const unlocked = isUnlocked(gift);
+    const opened = getOpenedGifts().includes(gift.day);
+
+    const card = document.createElement("article");
+    card.className = `gift ${unlocked ? "unlocked" : "locked"}`;
+
+    if (unlocked) {
+      card.innerHTML = `
+        <div class="gift-date">December ${gift.day}</div>
+        <div class="gift-emoji">${gift.emoji}</div>
+        <div>
+          <h2>${gift.title}</h2>
+          <div class="gift-description">${gift.description}</div>
+        </div>
+        <div class="gift-status">
+          ${opened ? "OPENED ♡" : "OPEN YOUR GIFT ✨"}
+        </div>
+      `;
+
+      card.addEventListener("click", () => openGift(gift, card));
+    } else {
+      card.innerHTML = `
+        <div class="gift-date">December ${gift.day}</div>
+        <div class="gift-emoji">${gift.emoji}</div>
+        <div>
+          <h2>???</h2>
+          <div class="gift-description">You'll have to wait and see... 🤫</div>
+        </div>
+        <div>
+          <div class="gift-status">LOCKED 🔒</div>
+          <div class="countdown" id="countdown-${gift.day}">
+            ${getCountdown(gift)}
+          </div>
+        </div>
+      `;
+    }
+
+    calendar.appendChild(card);
+  });
+}
+
+
+/* UPDATE COUNTDOWNS AND AUTOMATICALLY UNLOCK */
+
+function updateCountdowns() {
+  let needsRender = false;
+
+  gifts.forEach(gift => {
+    const countdownElement = document.getElementById(`countdown-${gift.day}`);
+
+    if (!isUnlocked(gift)) {
+      if (countdownElement) {
+        countdownElement.textContent = getCountdown(gift);
+      }
+    } else if (countdownElement) {
+      needsRender = true;
+    }
+  });
+
+  if (needsRender) {
+    renderCalendar();
+  }
+}
+
+renderCalendar();
+setInterval(updateCountdowns, 1000);
+
+
+/* GIFT MODAL */
+
+const modalOverlay = document.getElementById("modalOverlay");
+const modalDate = document.getElementById("modalDate");
+const modalTitle = document.getElementById("modalTitle");
+const modalContent = document.getElementById("modalContent");
+
+function showGiftModal(gift) {
+  markGiftOpened(gift.day);
+
+  modalDate.textContent = `December ${gift.day}`;
+  modalTitle.textContent = gift.title;
+  modalContent.innerHTML = gift.content;
+
+  modalOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  renderCalendar();
+
+  if (gift.day === 20) {
+    switchToLetterMusic();
+  } else {
+    switchToBackgroundMusic();
+  }
+}
+
+function openGift(gift, cardEl) {
+  if (!isUnlocked(gift)) return;
+
+  const isFirstTime = !getOpenedGifts().includes(gift.day);
+
+  if (isFirstTime && cardEl) {
+    cardEl.classList.add("unwrapping");
+    launchGiftBurst(cardEl);
+    setTimeout(() => showGiftModal(gift), 550);
+  } else {
+    showGiftModal(gift);
+  }
+}
+
+function closeGift() {
+  modalOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+
+  switchToBackgroundMusic();
+}
+
+document.getElementById("closeModal").addEventListener("click", closeGift);
+
+modalOverlay.addEventListener("click", event => {
+  if (event.target === modalOverlay) {
+    closeGift();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeGift();
+    closeLightbox();
+  }
+});
+
+
+/* LETTER IMAGE LIGHTBOX */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+function openLightbox() {
+  const letter = document.querySelector(".letter-image");
+
+  if (letter && letter.src) {
+    lightboxImage.src = letter.src;
+    lightbox.classList.add("active");
+  }
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+}
+
+lightbox.addEventListener("click", closeLightbox);
+
+
+/* BACKGROUND MUSIC (AMBIENT & QUIET) */
+
+const backgroundTracks = [
+  "music/christmas-1.mp3",
+  "music/christmas-2.mp3",
+  "music/christmas-3.mp3",
+  "music/christmas-4.mp3",
+  "music/christmas-5.mp3"
+];
+
+const audioA = document.getElementById("audioA");
+const audioB = document.getElementById("audioB");
+const letterAudio = document.getElementById("letterAudio");
+
+letterAudio.src = "music/letter-song.mp3";
+
+let activeAudio = audioA;
+let inactiveAudio = audioB;
+let currentTrack = "";
+let musicStarted = false;
+let musicMode = "background";
+let isMuted = false;
+
+try {
+  isMuted = localStorage.getItem("leahMusicMuted") === "true";
+} catch {}
+
+const fadeTimers = new WeakMap();
+
+const MUSIC_VOLUME = 0.12;
+const LETTER_VOLUME = 0.22;
+const FADE_DURATION = 3000;
+
+function applyMuteState() {
+  audioA.muted = isMuted;
+  audioB.muted = isMuted;
+  letterAudio.muted = isMuted;
+
+  const muteBtn = document.getElementById("muteBtn");
+  const muteIcon = document.getElementById("muteIcon");
+  const muteLabel = document.getElementById("muteLabel");
+
+  if (muteBtn && muteIcon && muteLabel) {
+    muteBtn.classList.toggle("muted", isMuted);
+    muteIcon.textContent = isMuted ? "🔇" : "🔊";
+    muteLabel.textContent = isMuted ? "Muted" : "Sound";
+  }
+}
+
+applyMuteState();
+
+document.getElementById("muteBtn").addEventListener("click", event => {
+  event.stopPropagation();
+  isMuted = !isMuted;
+  try {
+    localStorage.setItem("leahMusicMuted", String(isMuted));
+  } catch {}
+  applyMuteState();
+
+  if (!isMuted && !musicStarted) {
+    startMusic();
+  }
+});
+
+function chooseRandomTrack() {
+  if (backgroundTracks.length === 1) return backgroundTracks[0];
+
+  let nextTrack;
+
+  do {
+    nextTrack = backgroundTracks[Math.floor(Math.random() * backgroundTracks.length)];
+  } while (nextTrack === currentTrack);
+
+  return nextTrack;
+}
+
+function fadeAudio(audio, targetVolume, duration, onComplete) {
+  const existing = fadeTimers.get(audio);
+  if (existing) clearInterval(existing);
+
+  const startVolume = audio.volume;
+  const difference = targetVolume - startVolume;
+  const steps = Math.max(1, Math.floor(duration / 50));
+  let step = 0;
+
+  const timer = setInterval(() => {
+    step++;
+
+    audio.volume = Math.max(
+      0,
+      Math.min(1, startVolume + difference * (step / steps))
+    );
+
+    if (step >= steps) {
+      clearInterval(timer);
+      fadeTimers.delete(audio);
+      audio.volume = targetVolume;
+
+      if (onComplete) onComplete();
+    }
+  }, 50);
+
+  fadeTimers.set(audio, timer);
+}
+
+function startBackgroundTrack() {
+  const track = chooseRandomTrack();
+  currentTrack = track;
+
+  inactiveAudio.src = track;
+  inactiveAudio.volume = 0;
+  inactiveAudio.loop = false;
+
+  const playPromise = inactiveAudio.play();
+
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise.then(() => {
+      const previousAudio = activeAudio;
+
+      fadeAudio(inactiveAudio, MUSIC_VOLUME, FADE_DURATION);
+
+      if (!previousAudio.paused) {
+        fadeAudio(previousAudio, 0, 2000, () => {
+          previousAudio.pause();
+          previousAudio.currentTime = 0;
+        });
+      }
+
+      const oldActive = activeAudio;
+      activeAudio = inactiveAudio;
+      inactiveAudio = oldActive;
+
+      musicStarted = true;
+    }).catch(() => {});
+  }
+}
+
+function startMusic() {
+  if (musicStarted) return;
+  startBackgroundTrack();
+}
+
+function switchToBackgroundMusic() {
+  if (musicMode === "background") return;
+
+  musicMode = "background";
+  fadeAudio(letterAudio, 0, 1200, () => {
+    letterAudio.pause();
+  });
+
+  if (!musicStarted) {
+    startMusic();
+    return;
+  }
+
+  if (activeAudio.paused) {
+    activeAudio.play().catch(() => {});
+  }
+
+  fadeAudio(activeAudio, MUSIC_VOLUME, FADE_DURATION);
+}
+
+function switchToLetterMusic() {
+  musicMode = "letter";
+
+  if (!musicStarted) {
+    startMusic();
+  }
+
+  letterAudio.currentTime = 0;
+  letterAudio.volume = 0;
+
+  letterAudio.play().then(() => {
+    fadeAudio(letterAudio, LETTER_VOLUME, FADE_DURATION);
+    fadeAudio(activeAudio, 0, 2000);
+  }).catch(() => {});
+}
+
+audioA.addEventListener("ended", () => {
+  if (musicMode === "background") startBackgroundTrack();
+});
+
+audioB.addEventListener("ended", () => {
+  if (musicMode === "background") startBackgroundTrack();
+});
+
+function firstInteraction() {
+  startMusic();
+
+  document.removeEventListener("click", firstInteraction);
+  document.removeEventListener("keydown", firstInteraction);
+  document.removeEventListener("touchstart", firstInteraction);
+}
+
+document.addEventListener("click", firstInteraction);
+document.addEventListener("keydown", firstInteraction);
+document.addEventListener("touchstart", firstInteraction, { passive: true });
+
+
+/* SNOW GENERATOR */
+
+const snowContainer = document.getElementById("snow");
+const snowChars = ["❄", "❅", "·", "•"];
+
+function createSnow() {
+  const snowflake = document.createElement("span");
+  snowflake.className = "snowflake";
+  snowflake.textContent = snowChars[Math.floor(Math.random() * snowChars.length)];
+
+  snowflake.style.left = `${Math.random() * 100}%`;
+  snowflake.style.fontSize = `${Math.random() * 11 + 7}px`;
+  snowflake.style.opacity = Math.random() * 0.6 + 0.25;
+
+  const duration = Math.random() * 9 + 8;
+  snowflake.style.animationDuration = `${duration}s`;
+
+  snowContainer.appendChild(snowflake);
+
+  setTimeout(() => {
+    snowflake.remove();
+  }, duration * 1000);
+}
+
+setInterval(createSnow, 180);
+
+for (let i = 0; i < 30; i++) {
+  setTimeout(createSnow, i * 90);
+}
+
+</script>
+
+</body>
+</html>
