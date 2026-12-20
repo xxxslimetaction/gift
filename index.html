@@ -317,12 +317,6 @@ h1 {
   margin: 13px 0;
 }
 
-.modal-heart {
-  color: #e78a95;
-  font-size: 25px;
-  margin-top: 18px;
-}
-
 /* Letter image */
 
 .letter-image {
@@ -515,13 +509,10 @@ footer span {
   <section class="calendar" id="calendar"></section>
 
   <footer>
-    Made with lots and lots of love <span>♥</span><br>
-    Merry Christmas, baby.
+    Made with lots and lots of love for my qweeen leah <span>♥</span>
   </footer>
 
 </main>
-
-<!-- Gift modal -->
 
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
@@ -533,22 +524,16 @@ footer span {
   </div>
 </div>
 
-<!-- Fullscreen letter image -->
-
 <div class="lightbox" id="lightbox">
   <img id="lightboxImage" src="handwritten-letter.jpg" alt="Handwritten letter">
 </div>
-
-<!-- Background music players -->
 
 <audio id="audioA" preload="auto"></audio>
 <audio id="audioB" preload="auto"></audio>
 <audio id="letterAudio" preload="auto" loop></audio>
 
 <script>
-/* --------------------------------------------------
-   GIFT INFORMATION
--------------------------------------------------- */
+/* GIFT INFORMATION */
 
 const gifts = [
   {
@@ -557,8 +542,7 @@ const gifts = [
     title: "The long awaited letter...",
     description: "it finally happened i Finally finished the letter my love..",
     content: `
-      <p>My love,</p>
-      <p>I finally finished the letter, baby. I really hope you like it. I put a lot of love into making this for you. ❤️</p>
+      <p>Here it is, my love. ❤️</p>
       <img
         class="letter-image"
         src="handwritten-letter.jpg"
@@ -647,10 +631,7 @@ const gifts = [
 ];
 
 
-/* --------------------------------------------------
-   NEW YORK TIME COUNTDOWNS AND UNLOCKS
-   December is UTC-5 in New York.
--------------------------------------------------- */
+/* NEW YORK TIME COUNTDOWNS AND UNLOCKS */
 
 function getUnlockTime(gift) {
   const day = String(gift.day).padStart(2, "0");
@@ -675,9 +656,7 @@ function getCountdown(gift) {
 }
 
 
-/* --------------------------------------------------
-   LOCAL STORAGE - REMEMBER OPENED GIFTS
--------------------------------------------------- */
+/* LOCAL STORAGE */
 
 function getOpenedGifts() {
   try {
@@ -697,9 +676,7 @@ function markGiftOpened(day) {
 }
 
 
-/* --------------------------------------------------
-   RENDER CALENDAR
--------------------------------------------------- */
+/* RENDER CALENDAR */
 
 const calendar = document.getElementById("calendar");
 
@@ -743,9 +720,7 @@ function renderCalendar() {
 }
 
 
-/* --------------------------------------------------
-   UPDATE COUNTDOWNS AND AUTOMATICALLY UNLOCK
--------------------------------------------------- */
+/* UPDATE COUNTDOWNS AND AUTOMATICALLY UNLOCK */
 
 function updateCountdowns() {
   let needsRender = false;
@@ -771,9 +746,7 @@ renderCalendar();
 setInterval(updateCountdowns, 1000);
 
 
-/* --------------------------------------------------
-   GIFT MODAL
--------------------------------------------------- */
+/* GIFT MODAL */
 
 const modalOverlay = document.getElementById("modalOverlay");
 const modalDate = document.getElementById("modalDate");
@@ -824,9 +797,7 @@ document.addEventListener("keydown", event => {
 });
 
 
-/* --------------------------------------------------
-   LETTER IMAGE LIGHTBOX
--------------------------------------------------- */
+/* LETTER IMAGE LIGHTBOX */
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -847,10 +818,7 @@ function closeLightbox() {
 lightbox.addEventListener("click", closeLightbox);
 
 
-/* --------------------------------------------------
-   BACKGROUND MUSIC
-   Put these files in a folder called "music".
--------------------------------------------------- */
+/* BACKGROUND MUSIC */
 
 const backgroundTracks = [
   "music/christmas-1.mp3",
@@ -872,7 +840,6 @@ let currentTrack = "";
 let musicStarted = false;
 let musicMode = "background";
 let fadeInterval = null;
-let letterVolume = 0;
 
 const MUSIC_VOLUME = 0.35;
 const LETTER_VOLUME = 0.55;
@@ -947,15 +914,12 @@ function startBackgroundTrack() {
       inactiveAudio = oldActive;
 
       musicStarted = true;
-    }).catch(() => {
-      // Browser may require another user interaction before playing audio.
-    });
+    }).catch(() => {});
   }
 }
 
 function startMusic() {
   if (musicStarted) return;
-
   startBackgroundTrack();
 }
 
@@ -963,7 +927,6 @@ function switchToBackgroundMusic() {
   if (musicMode === "background") return;
 
   musicMode = "background";
-
   letterAudio.pause();
 
   if (!musicStarted) {
@@ -991,12 +954,8 @@ function switchToLetterMusic() {
   letterAudio.play().then(() => {
     fadeAudio(letterAudio, LETTER_VOLUME, FADE_DURATION);
     fadeAudio(activeAudio, 0, 2000);
-  }).catch(() => {
-    // If playback is blocked, the next interaction can start it.
-  });
+  }).catch(() => {});
 }
-
-/* When a background track finishes, smoothly play another. */
 
 audioA.addEventListener("ended", () => {
   if (musicMode === "background") startBackgroundTrack();
@@ -1005,8 +964,6 @@ audioA.addEventListener("ended", () => {
 audioB.addEventListener("ended", () => {
   if (musicMode === "background") startBackgroundTrack();
 });
-
-/* Begin music after the visitor's first interaction. */
 
 function firstInteraction() {
   startMusic();
@@ -1021,9 +978,7 @@ document.addEventListener("keydown", firstInteraction);
 document.addEventListener("touchstart", firstInteraction, { passive: true });
 
 
-/* --------------------------------------------------
-   SNOW GENERATOR
--------------------------------------------------- */
+/* SNOW GENERATOR */
 
 const snowContainer = document.getElementById("snow");
 
