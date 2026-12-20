@@ -25,7 +25,7 @@ h1{font-size:clamp(38px,7vw,68px);font-weight:normal;margin:18px 0;color:#ffe8b7
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
 .gift{position:relative;min-height:190px;padding:25px 15px;border:1px solid #d9b66b66;border-radius:17px;background:linear-gradient(145deg,#85313e,#48202c);box-shadow:0 12px 35px #0004;cursor:pointer;transition:transform .3s,box-shadow .3s;overflow:hidden}
 .gift:hover:not(.locked){transform:translateY(-6px);box-shadow:0 16px 35px #0007,0 0 22px #e7c47833}
-.gift.locked{opacity:.55;cursor:not-allowed;filter:saturate(.65)}
+.gift.locked{opacity:.75;cursor:not-allowed;filter:saturate(.8)}
 .gift.opened{background:linear-gradient(145deg,#315844,#1c382c)}
 .gift .date{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f2d69a}
 .gift .emoji{font-size:43px;margin:15px 0}
@@ -125,8 +125,13 @@ gifts.forEach(g=>{
 const canOpen=unlocked(g),wasOpened=opened(g.day);
 const card=document.createElement("div");
 card.className="gift"+(!canOpen?" locked":"")+(wasOpened?" opened":"");
-card.innerHTML=`<div class="date">December ${g.day}</div><div class="emoji">${g.emoji}</div><h2>${g.title}</h2><p>${g.description}</p><div class="status">${wasOpened?"Opened ❤️":canOpen?"Open your gift ✨":"Locked 🔒"}</div>`;
-if(canOpen)card.onclick=()=>openGift(g);
+
+if(canOpen){
+card.innerHTML=`<div class="date">December ${g.day}</div><div class="emoji">${g.emoji}</div><h2>${g.title}</h2><p>${g.description}</p><div class="status">${wasOpened?"Opened ❤️":"Open your gift ✨"}</div>`;
+card.onclick=()=>openGift(g);
+}else{
+card.innerHTML=`<div class="date">December ${g.day}</div><div class="emoji">${g.emoji}</div><h2>HEHEHE NICE TRY 🤨</h2><p>This present is classified. Come back later, silly! 🤫🎁</p><div class="status">Locked 🔒</div>`;
+}
 grid.appendChild(card);
 });
 }
