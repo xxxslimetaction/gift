@@ -1,864 +1,1058 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#641d27">
-<title>For Leah — A Little Christmas Countdown</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Christmas for Leah ❤️</title>
 
 <style>
-:root{--red:#8e2937;--deep:#35151d;--green:#244b3b;--gold:#e8c477;--cream:#fff5e5}
-*{box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
-body{
-margin:0;
-background:radial-gradient(ellipse at top,#63303a 0%,#25131b 65%,#160e14 100%);
-color:var(--cream);
-font-family:Georgia,'Times New Roman',serif;
-min-height:100vh;
-overflow-x:hidden
+:root {
+  --red: #a83245;
+  --dark-red: #702536;
+  --green: #214b3b;
+  --gold: #e7c98b;
+  --cream: #fff8ee;
 }
 
-body.gift-open main,body.gift-open .lights{
-filter:blur(13px) brightness(.48);
-transform:scale(.985)
+* {
+  box-sizing: border-box;
 }
 
-main,.lights{transition:filter .8s ease,transform .8s ease}
-
-.lights{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:55px;
-display:flex;
-justify-content:space-around;
-z-index:2;
-pointer-events:none
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  background:
+    radial-gradient(ellipse at top, rgba(104, 44, 57, .65), transparent 55%),
+    linear-gradient(145deg, #101e1b, #172c27 48%, #25191e);
+  overflow-x: hidden;
 }
 
-.lights span{
-width:11px;
-height:17px;
-border-radius:50%;
-background:#f6d68a;
-box-shadow:0 0 15px 5px #f5d28a;
-animation:twinkle 2s infinite alternate
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .13;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#fff 1px, transparent 1px);
+  background-size: 55px 55px, 90px 90px;
+  background-position: 0 0, 30px 40px;
+  z-index: 0;
 }
 
-.lights span:nth-child(2n){
-background:#d66b6b;
-box-shadow:0 0 15px 5px #d66b6b;
-animation-delay:.8s
+/* Snow */
+
+.snow {
+  position: fixed;
+  inset: -20px 0 0;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
 }
 
-.lights span:nth-child(3n){
-background:#80ad83;
-box-shadow:0 0 15px 5px #80ad83;
-animation-delay:1.2s
+.snowflake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  opacity: .8;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 8px rgba(255,255,255,.6);
 }
 
-@keyframes twinkle{
-from{opacity:.45}
-to{opacity:1}
+@keyframes snowfall {
+  to {
+    transform: translate3d(35px, 110vh, 0) rotate(360deg);
+  }
 }
 
-main{
-position:relative;
-z-index:1;
-max-width:950px;
-margin:auto;
-padding:90px 22px 70px;
-text-align:center
+/* Christmas lights */
+
+.lights {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 17px 10px 5px;
+  position: relative;
+  z-index: 1;
 }
 
-.eyebrow{
-color:var(--gold);
-letter-spacing:4px;
-text-transform:uppercase;
-font-size:12px
+.light {
+  width: 9px;
+  height: 14px;
+  border-radius: 50%;
+  animation: glow 1.8s ease-in-out infinite alternate;
 }
 
-h1{
-font-size:clamp(38px,7vw,68px);
-font-weight:normal;
-margin:18px 0;
-color:#ffe8b7;
-text-shadow:0 3px 20px #e4a95b44
+.light:nth-child(4n+1) { background: #e75b65; box-shadow: 0 0 13px #e75b65; }
+.light:nth-child(4n+2) { background: #e6c56c; box-shadow: 0 0 13px #e6c56c; animation-delay: .4s; }
+.light:nth-child(4n+3) { background: #78bd91; box-shadow: 0 0 13px #78bd91; animation-delay: .8s; }
+.light:nth-child(4n) { background: #91c6e8; box-shadow: 0 0 13px #91c6e8; animation-delay: 1.2s; }
+
+@keyframes glow {
+  from { opacity: .45; }
+  to { opacity: 1; }
 }
 
-.intro{
-max-width:720px;
-margin:0 auto 35px;
-font-size:18px;
-line-height:1.8;
-color:#f8e5d5
+/* Main layout */
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(950px, 92%);
+  margin: 0 auto;
+  padding: 25px 0 70px;
 }
 
-.divider{
-color:var(--gold);
-font-size:22px;
-margin:25px
+header {
+  text-align: center;
+  padding: 30px 10px 25px;
+  animation: fadeIn 1s ease both;
 }
 
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:18px;
-margin-top:35px
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 
-.gift{
-position:relative;
-min-height:190px;
-padding:25px 15px;
-border:1px solid #d9b66b66;
-border-radius:17px;
-background:linear-gradient(145deg,#85313e,#48202c);
-box-shadow:0 12px 35px #0004;
-cursor:pointer;
-transition:transform .3s,box-shadow .3s;
-overflow:hidden
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 7vw, 65px);
+  font-weight: 500;
+  margin: 0;
+  color: #fff2df;
+  text-shadow: 0 4px 25px rgba(231, 201, 139, .18);
 }
 
-.gift:hover:not(.locked){
-transform:translateY(-6px);
-box-shadow:0 16px 35px #0007,0 0 22px #e7c47833
+.heart {
+  color: #e77d88;
 }
 
-.gift.locked{
-opacity:.75;
-cursor:not-allowed;
-filter:saturate(.8)
+.intro {
+  max-width: 650px;
+  margin: 20px auto 0;
+  color: #e9dcd0;
+  font-size: 15px;
+  line-height: 1.9;
 }
 
-.gift.opened{
-background:linear-gradient(145deg,#315844,#1c382c)
+.calendar-label {
+  text-align: center;
+  margin: 25px 0 20px;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
 }
 
-.gift .date{
-font-size:12px;
-letter-spacing:3px;
-text-transform:uppercase;
-color:#f2d69a
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
 }
 
-.gift .emoji{
-font-size:43px;
-margin:15px 0
+/* Gift cards */
+
+.gift {
+  position: relative;
+  min-height: 225px;
+  border: 1px solid rgba(231, 201, 139, .25);
+  border-radius: 19px;
+  padding: 22px 17px;
+  text-align: center;
+  background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.16);
+  transition: transform .3s ease, border-color .3s ease, background .3s ease;
+  overflow: hidden;
 }
 
-.gift h2{
-font-size:21px;
-font-weight:normal;
-margin:5px 0
+.gift.unlocked {
+  cursor: pointer;
 }
 
-.gift p{
-font-size:13px;
-color:#ead4c5;
-margin:8px 0
+.gift.unlocked:hover {
+  transform: translateY(-6px);
+  border-color: rgba(231, 201, 139, .7);
+  background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.055));
 }
 
-.status{
-font-size:11px;
-letter-spacing:2px;
-text-transform:uppercase;
-color:#f2d69a;
-margin-top:12px
+.gift.locked {
+  opacity: .78;
 }
 
-.countdown{
-font-size:15px;
-color:#f2d69a;
-margin-top:12px;
-font-weight:bold;
-letter-spacing:1px
+.gift-date {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-footer{
-margin-top:45px;
-color:#c8a99c;
-font-size:13px
+.gift-emoji {
+  font-size: 43px;
+  margin: 16px 0 10px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.2));
 }
 
-.snow{
-position:fixed;
-top:-20px;
-color:white;
-z-index:5;
-pointer-events:none;
-animation:fall linear forwards;
-text-shadow:0 0 8px white
+.gift h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 8px 0;
+  color: #fff4e6;
 }
 
-@keyframes fall{
-to{transform:translateY(110vh) translateX(30px);opacity:.15}
+.gift-description {
+  color: #d9cec4;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 20px;
 }
 
-.modal-backdrop{
-position:fixed;
-inset:0;
-background:#100910aa;
-backdrop-filter:blur(7px);
-z-index:10;
-display:none;
-align-items:center;
-justify-content:center;
-padding:18px;
-opacity:0;
-transition:opacity .6s
+.gift-status {
+  display: inline-block;
+  margin-top: 13px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #d9c89f;
 }
 
-.modal-backdrop.show{
-display:flex;
-opacity:1
+.countdown {
+  margin-top: 10px;
+  color: #f2e3c9;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.modal{
-position:relative;
-max-width:650px;
-width:100%;
-max-height:90vh;
-overflow:auto;
-background:linear-gradient(145deg,#fff5e5,#f0dfc7);
-color:#4a2930;
-border:2px solid #d8b56b;
-border-radius:18px;
-padding:35px 28px;
-box-shadow:0 0 55px #f0c77b55,0 25px 80px #0009;
-animation:paperIn .8s cubic-bezier(.2,.8,.2,1) both
+/* Modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 10, 9, .82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility .4s ease;
 }
 
-@keyframes paperIn{
-from{opacity:0;transform:translateY(25px) scale(.9)}
-to{opacity:1;transform:translateY(0) scale(1)}
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
 }
 
-.modal h2{
-font-size:30px;
-font-weight:normal;
-color:#7b2937;
-margin:0 0 15px
+.modal {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 23px;
+  padding: 35px 28px;
+  text-align: center;
+  border: 1px solid rgba(231, 201, 139, .4);
+  background:
+    radial-gradient(ellipse at top, rgba(112, 45, 59, .5), transparent 70%),
+    linear-gradient(145deg, #203b32, #172923 60%, #2c2025);
+  box-shadow: 0 25px 90px rgba(0,0,0,.5);
+  transform: translateY(25px) scale(.94);
+  transition: transform .5s cubic-bezier(.2,.8,.2,1);
 }
 
-.modal p{
-font-size:17px;
-line-height:1.8;
-white-space:pre-line
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
 }
 
-.close{
-position:sticky;
-float:right;
-top:0;
-border:0;
-background:#7b2937;
-color:white;
-border-radius:50%;
-width:34px;
-height:34px;
-font-size:20px;
-cursor:pointer
+.close-modal {
+  position: absolute;
+  top: 13px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: rgba(255,255,255,.1);
+  font-size: 22px;
+  cursor: pointer;
 }
 
-.letter-image{
-width:100%;
-max-height:65vh;
-object-fit:contain;
-border-radius:8px;
-cursor:zoom-in;
-box-shadow:0 8px 25px #0002
+.modal-date {
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
 }
 
-.zoom-controls{
-display:flex;
-justify-content:center;
-gap:12px;
-margin:12px
+.modal h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 500;
+  color: #fff0dc;
+  margin: 0 0 20px;
 }
 
-.zoom-controls button{
-background:#7b2937;
-color:white;
-border:0;
-border-radius:20px;
-padding:8px 15px;
-cursor:pointer
+.modal-content {
+  color: #e9ddd2;
+  line-height: 1.85;
+  font-size: 15px;
 }
 
-.lightbox{
-position:fixed;
-inset:0;
-background:#090609ed;
-z-index:20;
-display:none;
-align-items:center;
-justify-content:center;
-padding:15px
+.modal-content p {
+  margin: 13px 0;
 }
 
-.lightbox.show{display:flex}
-
-.lightbox img{
-max-width:95vw;
-max-height:95vh;
-object-fit:contain;
-transition:transform .2s
+.modal-heart {
+  color: #e78a95;
+  font-size: 25px;
+  margin-top: 18px;
 }
 
-@media(max-width:650px){
-.grid{grid-template-columns:repeat(2,1fr);gap:12px}
-.gift{min-height:165px;padding:18px 9px}
-.gift h2{font-size:18px}
-.intro{font-size:16px}
+/* Letter image */
+
+.letter-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin: 20px auto 5px;
+  border-radius: 10px;
+  cursor: zoom-in;
+  box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  transition: transform .25s ease;
 }
 
-@media(max-width:400px){
-.grid{grid-template-columns:1fr 1fr}
+.letter-image:hover {
+  transform: scale(1.015);
+}
+
+.image-hint {
+  color: #c7b8a9;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* Image lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0,0,0,.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .3s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+  transform: scale(.9);
+  transition: transform .3s ease;
+  cursor: zoom-out;
+}
+
+.lightbox.active img {
+  transform: scale(1);
+}
+
+/* Spotify winter section */
+
+.spotify-winter {
+  margin-top: 24px;
+  padding: 17px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #142b32, #183b35, #263344);
+  box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.spotify-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.spotify-heading h3 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.spotify-heading p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #d2e4df;
+}
+
+.spotify-decoration {
+  font-size: 24px;
+}
+
+.spotify-winter iframe {
+  display: block;
+  border: 0;
+  border-radius: 16px;
+  width: 100%;
+}
+
+.spotify-footer {
+  margin: 13px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #d2e4df;
+  letter-spacing: .5px;
+}
+
+/* Footer */
+
+footer {
+  text-align: center;
+  padding: 40px 10px 10px;
+  color: #c6b6a7;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+footer span {
+  color: #e88c96;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 650px) {
+  .calendar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gift {
+    min-height: 210px;
+    padding: 19px 12px;
+  }
+
+  .gift h2 {
+    font-size: 18px;
+  }
+
+  .intro {
+    font-size: 14px;
+  }
+
+  .modal {
+    padding: 35px 19px 25px;
+  }
+}
+
+@media (max-width: 370px) {
+  .calendar {
+    grid-template-columns: 1fr;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<div class="snow" id="snow"></div>
+
 <div class="lights" aria-hidden="true">
-<span></span><span></span><span></span><span></span>
-<span></span><span></span><span></span><span></span>
-<span></span><span></span><span></span><span></span>
+  <span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span>
+  <span class="light"></span><span class="light"></span>
 </div>
 
-<main>
+<main class="container">
 
-<div class="eyebrow">A little Christmas surprise</div>
+  <header>
+    <div class="eyebrow">A little Christmas surprise</div>
+    <h1>For my Leah <span class="heart">♥</span></h1>
 
-<h1>For my Leah ❤️</h1>
+    <p class="intro">
+      Hey my love!! You're litweally the best girl in the world. You make me so so so so happy, and I love you to death. I genuinely couldn't ask for a better girlfriend, so I made you a small little advent calendar for the last 5 days of Christmas (plus a little extra because you deserve it hehe). I hope you like all your little gifts, baby. I love you so so much. MWAH MWAH MWAH ❤️❤️
+    </p>
+  </header>
 
-<div class="intro">
-Hey my love!! You're litweally the best girl in the world. You make me so so so so happy, and I love you to death. I genuinely couldn't ask for a better girlfriend, so I made you a small little advent calendar for the last 5 days of Christmas (plus a little extra because you deserve it hehe). I hope you like all your little gifts, baby. I love you so so much. MWAH MWAH MWAH ❤️❤️
-</div>
+  <div class="calendar-label">A little gift for every day ♡</div>
 
-<div class="divider">✦ ❄ ✦</div>
+  <section class="calendar" id="calendar"></section>
 
-<div class="grid" id="giftGrid"></div>
-
-<footer>Made with all my love, just for you. ❤️</footer>
+  <footer>
+    Made with lots and lots of love <span>♥</span><br>
+    Merry Christmas, baby.
+  </footer>
 
 </main>
 
-<div class="modal-backdrop" id="modalBackdrop">
-<div class="modal" id="modal">
-<button class="close" onclick="closeGift()" aria-label="Close">×</button>
-<div id="modalContent"></div>
-</div>
+<!-- Gift modal -->
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="close-modal" id="closeModal" aria-label="Close">×</button>
+    <div class="modal-date" id="modalDate"></div>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-content" id="modalContent"></div>
+    <div class="modal-heart">♥</div>
+  </div>
 </div>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-<img id="lightboxImage" alt="Handwritten letter">
+<!-- Fullscreen letter image -->
+
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImage" src="handwritten-letter.jpg" alt="Handwritten letter">
 </div>
 
-<audio id="musicDeckA" preload="auto"></audio>
-<audio id="musicDeckB" preload="auto"></audio>
+<!-- Background music players -->
+
+<audio id="audioA" preload="auto"></audio>
+<audio id="audioB" preload="auto"></audio>
+<audio id="letterAudio" preload="auto" loop></audio>
 
 <script>
+/* --------------------------------------------------
+   GIFT INFORMATION
+-------------------------------------------------- */
 
-const gifts=[
-{
-day:20,
-title:"The long awaited letter...",
-emoji:"💌",
-description:"it finally happened i Finally finished the letter my love..",
-image:"handwritten-letter.jpg",
-song:"music/letter-song.mp3",
-content:""
-},
-{
-day:21,
-title:"A little something for you",
-emoji:"🎁",
-description:"A surprise, picked just for you.",
-content:"A little gift for the girl who makes every day better. I love you, baby. ❤️"
-},
-{
-day:22,
-title:"A memory",
-emoji:"📸",
-description:"Something I want us to remember.",
-content:"Every moment with you means so much to me. I can't wait to make a million more memories together."
-},
-{
-day:23,
-title:"Just for you",
-emoji:"✨",
-description:"Because you deserve all the love.",
-content:"You deserve the world, Leah. I hope I can keep making you smile, even on your hardest days. ❤️"
-},
-{
-day:24,
-title:"Christmas Eve",
-emoji:"🎄",
-description:"A little Christmas magic.",
-content:"Merry Christmas Eve, my love!! I wish I could be right there with you. Sending you the biggest hug and a million kisses."
-},
-{
-day:25,
-title:"Merry Christmas, baby!",
-emoji:"❤️",
-description:"One last little surprise.",
-content:"MERRY CHRISTMAS, MY LOVE!! Thank you for being you, for making me happy, and for being the best girlfriend I could ever ask for. I love you so so much. MWAH!! ❤️❤️"
-}
+const gifts = [
+  {
+    day: 20,
+    emoji: "💌",
+    title: "The long awaited letter...",
+    description: "it finally happened i Finally finished the letter my love..",
+    content: `
+      <p>My love,</p>
+      <p>I finally finished the letter, baby. I really hope you like it. I put a lot of love into making this for you. ❤️</p>
+      <img
+        class="letter-image"
+        src="handwritten-letter.jpg"
+        alt="A handwritten letter for Leah"
+        onclick="openLightbox()"
+        onerror="this.style.display='none';"
+      >
+      <p class="image-hint">Tap the letter to see it up close ♡</p>
+    `
+  },
+  {
+    day: 21,
+    emoji: "🎁",
+    title: "A little something for you",
+    description: "A surprise, picked just for you.",
+    content: `
+      <p>A little gift for the girl who makes every day better.</p>
+      <p>I love you, baby. ❤️</p>
+
+      <div class="spotify-winter">
+        <div class="spotify-heading">
+          <span class="spotify-decoration">❄️</span>
+          <div>
+            <h3>A little playlist for you</h3>
+            <p>Some songs to make you think of me, baby ❤️</p>
+          </div>
+          <span class="spotify-decoration">✨</span>
+        </div>
+
+        <iframe
+          src="https://open.spotify.com/embed/playlist/1XWWLnodLjpVKTHhcOraLW?utm_source=generator&theme=0"
+          height="380"
+          allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+          title="A playlist for Leah">
+        </iframe>
+
+        <p class="spotify-footer">Made with love, just for you ♡</p>
+      </div>
+    `
+  },
+  {
+    day: 22,
+    emoji: "📸",
+    title: "A memory",
+    description: "One of many memories I want to make with you.",
+    content: `
+      <p>I hope we get to make so many more memories together.</p>
+      <p>Every little moment with you means more to me than you know. I can't wait for all the memories we haven't made yet. ❤️</p>
+    `
+  },
+  {
+    day: 23,
+    emoji: "✨",
+    title: "Just for you",
+    description: "A little reminder of how special you are.",
+    content: `
+      <p>You deserve the entire world, baby.</p>
+      <p>I hope you never forget how special you are to me. You make my days better just by being in them, and I'm so incredibly lucky to have you.</p>
+      <p>I love you endlessly. ❤️</p>
+    `
+  },
+  {
+    day: 24,
+    emoji: "🎄",
+    title: "Christmas Eve",
+    description: "One more sleep until Christmas!",
+    content: `
+      <p>Merry Christmas Eve, my love!! 🎄</p>
+      <p>I wish I could spend tonight right next to you. I hope your Christmas is as lovely and special as you are.</p>
+      <p>Sending you the biggest hug and a million kisses. MWAH ❤️</p>
+    `
+  },
+  {
+    day: 25,
+    emoji: "❤️",
+    title: "Merry Christmas, baby!",
+    description: "Your final little Christmas surprise.",
+    content: `
+      <p>MERRY CHRISTMAS, MY LOVE!! ❤️🎄</p>
+      <p>I hope you have the most amazing Christmas ever. Thank you for making my life so much happier. You're genuinely one of the best things that's ever happened to me.</p>
+      <p>I love you so, so, so much, Leah. I wish I could be there to give you the biggest hug and kiss right now.</p>
+      <p>Merry Christmas, baby. MWAH MWAH MWAH ❤️❤️❤️</p>
+    `
+  }
 ];
 
-const grid=document.getElementById("giftGrid");
-const modalBackdrop=document.getElementById("modalBackdrop");
-const modalContent=document.getElementById("modalContent");
-const deckA=document.getElementById("musicDeckA");
-const deckB=document.getElementById("musicDeckB");
 
-const playlist=[
-"music/christmas-1.mp3",
-"music/christmas-2.mp3",
-"music/christmas-3.mp3",
-"music/christmas-4.mp3",
-"music/christmas-5.mp3"
+/* --------------------------------------------------
+   NEW YORK TIME COUNTDOWNS AND UNLOCKS
+   December is UTC-5 in New York.
+-------------------------------------------------- */
+
+function getUnlockTime(gift) {
+  const day = String(gift.day).padStart(2, "0");
+  return new Date(`2026-12-${day}T00:00:00-05:00`).getTime();
+}
+
+function isUnlocked(gift) {
+  return Date.now() >= getUnlockTime(gift);
+}
+
+function getCountdown(gift) {
+  const difference = getUnlockTime(gift) - Date.now();
+
+  if (difference <= 0) return "00d 00h 00m 00s";
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor((difference % 86400000) / 3600000);
+  const minutes = Math.floor((difference % 3600000) / 60000);
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  return `${String(days).padStart(2, "0")}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+}
+
+
+/* --------------------------------------------------
+   LOCAL STORAGE - REMEMBER OPENED GIFTS
+-------------------------------------------------- */
+
+function getOpenedGifts() {
+  try {
+    return JSON.parse(localStorage.getItem("leahOpenedGifts") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function markGiftOpened(day) {
+  const opened = getOpenedGifts();
+
+  if (!opened.includes(day)) {
+    opened.push(day);
+    localStorage.setItem("leahOpenedGifts", JSON.stringify(opened));
+  }
+}
+
+
+/* --------------------------------------------------
+   RENDER CALENDAR
+-------------------------------------------------- */
+
+const calendar = document.getElementById("calendar");
+
+function renderCalendar() {
+  calendar.innerHTML = "";
+
+  gifts.forEach(gift => {
+    const unlocked = isUnlocked(gift);
+    const opened = getOpenedGifts().includes(gift.day);
+
+    const card = document.createElement("article");
+    card.className = `gift ${unlocked ? "unlocked" : "locked"}`;
+
+    if (unlocked) {
+      card.innerHTML = `
+        <div class="gift-date">December ${gift.day}</div>
+        <div class="gift-emoji">${gift.emoji}</div>
+        <h2>${gift.title}</h2>
+        <div class="gift-description">${gift.description}</div>
+        <div class="gift-status">
+          ${opened ? "OPENED ♡" : "OPEN YOUR GIFT ✨"}
+        </div>
+      `;
+
+      card.addEventListener("click", () => openGift(gift));
+    } else {
+      card.innerHTML = `
+        <div class="gift-date">December ${gift.day}</div>
+        <div class="gift-emoji">${gift.emoji}</div>
+        <h2>???</h2>
+        <div class="gift-description">You'll have to wait and see... 🤫</div>
+        <div class="gift-status">LOCKED 🔒</div>
+        <div class="countdown" id="countdown-${gift.day}">
+          ${getCountdown(gift)}
+        </div>
+      `;
+    }
+
+    calendar.appendChild(card);
+  });
+}
+
+
+/* --------------------------------------------------
+   UPDATE COUNTDOWNS AND AUTOMATICALLY UNLOCK
+-------------------------------------------------- */
+
+function updateCountdowns() {
+  let needsRender = false;
+
+  gifts.forEach(gift => {
+    const countdownElement = document.getElementById(`countdown-${gift.day}`);
+
+    if (!isUnlocked(gift)) {
+      if (countdownElement) {
+        countdownElement.textContent = getCountdown(gift);
+      }
+    } else if (countdownElement) {
+      needsRender = true;
+    }
+  });
+
+  if (needsRender) {
+    renderCalendar();
+  }
+}
+
+renderCalendar();
+setInterval(updateCountdowns, 1000);
+
+
+/* --------------------------------------------------
+   GIFT MODAL
+-------------------------------------------------- */
+
+const modalOverlay = document.getElementById("modalOverlay");
+const modalDate = document.getElementById("modalDate");
+const modalTitle = document.getElementById("modalTitle");
+const modalContent = document.getElementById("modalContent");
+
+function openGift(gift) {
+  if (!isUnlocked(gift)) return;
+
+  markGiftOpened(gift.day);
+
+  modalDate.textContent = `December ${gift.day}`;
+  modalTitle.textContent = gift.title;
+  modalContent.innerHTML = gift.content;
+
+  modalOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+
+  renderCalendar();
+
+  if (gift.day === 20) {
+    switchToLetterMusic();
+  } else {
+    switchToBackgroundMusic();
+  }
+}
+
+function closeGift() {
+  modalOverlay.classList.remove("active");
+  document.body.style.overflow = "";
+
+  switchToBackgroundMusic();
+}
+
+document.getElementById("closeModal").addEventListener("click", closeGift);
+
+modalOverlay.addEventListener("click", event => {
+  if (event.target === modalOverlay) {
+    closeGift();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeGift();
+    closeLightbox();
+  }
+});
+
+
+/* --------------------------------------------------
+   LETTER IMAGE LIGHTBOX
+-------------------------------------------------- */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+
+function openLightbox() {
+  const letter = document.querySelector(".letter-image");
+
+  if (letter && letter.src) {
+    lightboxImage.src = letter.src;
+    lightbox.classList.add("active");
+  }
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("active");
+}
+
+lightbox.addEventListener("click", closeLightbox);
+
+
+/* --------------------------------------------------
+   BACKGROUND MUSIC
+   Put these files in a folder called "music".
+-------------------------------------------------- */
+
+const backgroundTracks = [
+  "music/christmas-1.mp3",
+  "music/christmas-2.mp3",
+  "music/christmas-3.mp3",
+  "music/christmas-4.mp3",
+  "music/christmas-5.mp3"
 ];
 
-const letterSong="music/letter-song.mp3";
+const audioA = document.getElementById("audioA");
+const audioB = document.getElementById("audioB");
+const letterAudio = document.getElementById("letterAudio");
 
-let activeDeck=deckA;
-let musicStarted=false;
-let currentSrc="";
-let playlistIndex=0;
-let fadeTimer=null;
-let currentGift=null;
+letterAudio.src = "music/letter-song.mp3";
 
-/* NEW YORK TIME */
+let activeAudio = audioA;
+let inactiveAudio = audioB;
+let currentTrack = "";
+let musicStarted = false;
+let musicMode = "background";
+let fadeInterval = null;
+let letterVolume = 0;
 
-function newYorkNow(){
-const parts=new Intl.DateTimeFormat("en-US",{
-timeZone:"America/New_York",
-year:"numeric",
-month:"numeric",
-day:"numeric",
-hour:"numeric",
-hourCycle:"h23"
-}).formatToParts(new Date());
+const MUSIC_VOLUME = 0.35;
+const LETTER_VOLUME = 0.55;
+const FADE_DURATION = 3000;
 
-const p={};
-parts.forEach(x=>p[x.type]=Number(x.value));
+function chooseRandomTrack() {
+  if (backgroundTracks.length === 1) return backgroundTracks[0];
 
-return {
-year:p.year,
-month:p.month,
-day:p.day,
-hour:p.hour
-};
+  let nextTrack;
+
+  do {
+    nextTrack = backgroundTracks[Math.floor(Math.random() * backgroundTracks.length)];
+  } while (nextTrack === currentTrack);
+
+  return nextTrack;
 }
 
-/* EXACT MIDNIGHT UNLOCK TIME */
+function fadeAudio(audio, targetVolume, duration, onComplete) {
+  if (fadeInterval) {
+    clearInterval(fadeInterval);
+    fadeInterval = null;
+  }
 
-function getUnlockTime(gift){
-return new Date(
-`2026-12-${String(gift.day).padStart(2,"0")}T00:00:00-05:00`
-);
+  const startVolume = audio.volume;
+  const difference = targetVolume - startVolume;
+  const steps = Math.max(1, Math.floor(duration / 50));
+  let step = 0;
+
+  fadeInterval = setInterval(() => {
+    step++;
+
+    audio.volume = Math.max(
+      0,
+      Math.min(1, startVolume + difference * (step / steps))
+    );
+
+    if (step >= steps) {
+      clearInterval(fadeInterval);
+      fadeInterval = null;
+      audio.volume = targetVolume;
+
+      if (onComplete) onComplete();
+    }
+  }, 50);
 }
 
-function unlocked(gift){
-return Date.now()>=getUnlockTime(gift).getTime();
+function startBackgroundTrack() {
+  const track = chooseRandomTrack();
+  currentTrack = track;
+
+  inactiveAudio.src = track;
+  inactiveAudio.volume = 0;
+  inactiveAudio.loop = false;
+
+  const playPromise = inactiveAudio.play();
+
+  if (playPromise && typeof playPromise.then === "function") {
+    playPromise.then(() => {
+      const previousAudio = activeAudio;
+
+      fadeAudio(inactiveAudio, MUSIC_VOLUME, FADE_DURATION);
+
+      if (!previousAudio.paused) {
+        fadeAudio(previousAudio, 0, 2000, () => {
+          previousAudio.pause();
+          previousAudio.currentTime = 0;
+        });
+      }
+
+      const oldActive = activeAudio;
+      activeAudio = inactiveAudio;
+      inactiveAudio = oldActive;
+
+      musicStarted = true;
+    }).catch(() => {
+      // Browser may require another user interaction before playing audio.
+    });
+  }
 }
 
-function countdown(gift){
-const remaining=getUnlockTime(gift).getTime()-Date.now();
+function startMusic() {
+  if (musicStarted) return;
 
-if(remaining<=0)return "UNLOCKED! ✨";
-
-const days=Math.floor(remaining/86400000);
-const hours=Math.floor((remaining%86400000)/3600000);
-const minutes=Math.floor((remaining%3600000)/60000);
-const seconds=Math.floor((remaining%60000)/1000);
-
-return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+  startBackgroundTrack();
 }
 
-function opened(day){
-return localStorage.getItem("leah-gift-"+day)==="yes";
+function switchToBackgroundMusic() {
+  if (musicMode === "background") return;
+
+  musicMode = "background";
+
+  letterAudio.pause();
+
+  if (!musicStarted) {
+    startMusic();
+    return;
+  }
+
+  if (activeAudio.paused) {
+    activeAudio.play().catch(() => {});
+  }
+
+  fadeAudio(activeAudio, MUSIC_VOLUME, FADE_DURATION);
 }
 
-/* RENDER GIFTS */
+function switchToLetterMusic() {
+  musicMode = "letter";
 
-function render(){
-grid.innerHTML="";
+  if (!musicStarted) {
+    startMusic();
+  }
 
-gifts.forEach(g=>{
+  letterAudio.currentTime = 0;
+  letterAudio.volume = 0;
 
-const canOpen=unlocked(g);
-const wasOpened=opened(g.day);
-
-const card=document.createElement("div");
-
-card.className=
-"gift"+
-(!canOpen?" locked":"")+
-(wasOpened?" opened":"");
-
-if(canOpen){
-
-card.innerHTML=`
-<div class="date">December ${g.day}</div>
-<div class="emoji">${g.emoji}</div>
-<h2>${g.title}</h2>
-<p>${g.description}</p>
-<div class="status">
-${wasOpened?"Opened ❤️":"Open your gift ✨"}
-</div>
-`;
-
-card.onclick=()=>openGift(g);
-
-}else{
-
-card.innerHTML=`
-<div class="date">December ${g.day}</div>
-<div class="emoji">${g.emoji}</div>
-<h2>???</h2>
-<p>You'll have to wait and see... 🤫</p>
-<div class="status">LOCKED 🔒</div>
-<div class="countdown" data-day="${g.day}">
-${countdown(g)}
-</div>
-`;
-
+  letterAudio.play().then(() => {
+    fadeAudio(letterAudio, LETTER_VOLUME, FADE_DURATION);
+    fadeAudio(activeAudio, 0, 2000);
+  }).catch(() => {
+    // If playback is blocked, the next interaction can start it.
+  });
 }
 
-grid.appendChild(card);
+/* When a background track finishes, smoothly play another. */
 
-});
-}
-
-/* LIVE COUNTDOWN */
-
-function updateCountdowns(){
-
-let needsRender=false;
-
-document.querySelectorAll(".countdown").forEach(el=>{
-
-const gift=gifts.find(
-g=>g.day===Number(el.dataset.day)
-);
-
-if(!gift)return;
-
-if(unlocked(gift)){
-needsRender=true;
-}else{
-el.textContent=countdown(gift);
-}
-
-});
-
-if(needsRender){
-render();
-}
-
-}
-
-setInterval(updateCountdowns,1000);
-
-/* MUSIC */
-
-function crossfadeTo(src,loop=false,duration=3000){
-
-if(!src)return;
-
-if(currentSrc===src&&musicStarted)return;
-
-clearInterval(fadeTimer);
-
-const incoming=activeDeck===deckA?deckB:deckA;
-
-incoming.pause();
-incoming.src=src;
-incoming.currentTime=0;
-incoming.loop=loop;
-incoming.volume=0;
-
-incoming.play().then(()=>{
-
-const outgoing=activeDeck;
-const start=Date.now();
-const from=outgoing.volume||0.48;
-
-fadeTimer=setInterval(()=>{
-
-const progress=Math.min(
-1,
-(Date.now()-start)/duration
-);
-
-incoming.volume=Math.min(.5,.5*progress);
-outgoing.volume=Math.max(0,from*(1-progress));
-
-if(progress>=1){
-
-clearInterval(fadeTimer);
-
-outgoing.pause();
-outgoing.volume=0;
-
-activeDeck=incoming;
-currentSrc=src;
-musicStarted=true;
-
-}
-
-},50);
-
-}).catch(()=>{});
-
-}
-
-function startMusic(){
-
-if(musicStarted)return;
-
-playlistIndex=Math.floor(
-Math.random()*playlist.length
-);
-
-crossfadeTo(
-playlist[playlistIndex],
-false,
-2500
-);
-
-}
-
-function nextTrack(){
-
-playlistIndex=(playlistIndex+1)%playlist.length;
-
-crossfadeTo(
-playlist[playlistIndex],
-false,
-3500
-);
-
-}
-
-deckA.addEventListener("ended",()=>{
-if(currentSrc!==letterSong)nextTrack();
+audioA.addEventListener("ended", () => {
+  if (musicMode === "background") startBackgroundTrack();
 });
 
-deckB.addEventListener("ended",()=>{
-if(currentSrc!==letterSong)nextTrack();
+audioB.addEventListener("ended", () => {
+  if (musicMode === "background") startBackgroundTrack();
 });
 
-function playGiftMusic(g){
+/* Begin music after the visitor's first interaction. */
 
-if(g.day===20){
-crossfadeTo(letterSong,true,3000);
-}else{
-nextTrack();
+function firstInteraction() {
+  startMusic();
+
+  document.removeEventListener("click", firstInteraction);
+  document.removeEventListener("keydown", firstInteraction);
+  document.removeEventListener("touchstart", firstInteraction);
 }
 
+document.addEventListener("click", firstInteraction);
+document.addEventListener("keydown", firstInteraction);
+document.addEventListener("touchstart", firstInteraction, { passive: true });
+
+
+/* --------------------------------------------------
+   SNOW GENERATOR
+-------------------------------------------------- */
+
+const snowContainer = document.getElementById("snow");
+
+function createSnow() {
+  const snowflake = document.createElement("span");
+  snowflake.className = "snowflake";
+  snowflake.textContent = Math.random() > 0.5 ? "❄" : "·";
+
+  snowflake.style.left = `${Math.random() * 100}%`;
+  snowflake.style.fontSize = `${Math.random() * 10 + 8}px`;
+  snowflake.style.opacity = Math.random() * 0.6 + 0.25;
+
+  const duration = Math.random() * 9 + 7;
+  snowflake.style.animationDuration = `${duration}s`;
+
+  snowContainer.appendChild(snowflake);
+
+  setTimeout(() => {
+    snowflake.remove();
+  }, duration * 1000);
 }
 
-function unlockMusicFromInteraction(){
-startMusic();
+setInterval(createSnow, 180);
+
+for (let i = 0; i < 25; i++) {
+  setTimeout(createSnow, i * 100);
 }
-
-window.addEventListener("load",startMusic);
-
-document.addEventListener(
-"pointerdown",
-unlockMusicFromInteraction,
-{once:true}
-);
-
-document.addEventListener(
-"keydown",
-unlockMusicFromInteraction,
-{once:true}
-);
-
-/* OPEN GIFT */
-
-function openGift(g){
-
-if(!unlocked(g))return;
-
-currentGift=g;
-
-unlockMusicFromInteraction();
-
-document.body.classList.add("gift-open");
-
-localStorage.setItem(
-"leah-gift-"+g.day,
-"yes"
-);
-
-modalContent.innerHTML="";
-
-const heading=document.createElement("h2");
-heading.textContent=g.title;
-
-modalContent.appendChild(heading);
-
-if(g.image){
-
-const img=document.createElement("img");
-
-img.src=g.image;
-img.alt="Your handwritten letter";
-img.className="letter-image";
-
-img.onclick=()=>openLightbox(g.image);
-
-modalContent.appendChild(img);
-
-const controls=document.createElement("div");
-controls.className="zoom-controls";
-
-const zoomIn=document.createElement("button");
-zoomIn.textContent="Zoom in";
-
-const zoomOut=document.createElement("button");
-zoomOut.textContent="Zoom out";
-
-let scale=1;
-
-zoomIn.onclick=()=>{
-scale=Math.min(3,scale+.25);
-img.style.transform=`scale(${scale})`;
-};
-
-zoomOut.onclick=()=>{
-scale=Math.max(1,scale-.25);
-img.style.transform=`scale(${scale})`;
-};
-
-controls.append(zoomIn,zoomOut);
-
-modalContent.appendChild(controls);
-
-}else{
-
-const p=document.createElement("p");
-p.textContent=g.content;
-
-modalContent.appendChild(p);
-
-}
-
-modalBackdrop.style.display="flex";
-
-requestAnimationFrame(()=>{
-modalBackdrop.classList.add("show");
-});
-
-playGiftMusic(g);
-
-render();
-
-}
-
-/* CLOSE GIFT */
-
-function closeGift(){
-
-modalBackdrop.classList.remove("show");
-
-document.body.classList.remove("gift-open");
-
-setTimeout(()=>{
-
-modalBackdrop.style.display="none";
-modalContent.innerHTML="";
-
-},600);
-
-currentGift=null;
-
-nextTrack();
-
-}
-
-modalBackdrop.addEventListener("click",e=>{
-
-if(e.target===modalBackdrop){
-closeGift();
-}
-
-});
-
-document.addEventListener("keydown",e=>{
-
-if(e.key==="Escape"){
-closeGift();
-closeLightbox();
-}
-
-});
-
-/* LETTER LIGHTBOX */
-
-function openLightbox(src){
-
-const box=document.getElementById("lightbox");
-
-document.getElementById("lightboxImage").src=src;
-
-box.classList.add("show");
-
-}
-
-function closeLightbox(){
-
-document.getElementById("lightbox").classList.remove("show");
-
-}
-
-/* SNOW */
-
-function snow(){
-
-const flake=document.createElement("div");
-
-flake.className="snow";
-
-flake.textContent=["❄","✦","❅"][
-Math.floor(Math.random()*3)
-];
-
-flake.style.left=Math.random()*100+"vw";
-
-flake.style.fontSize=
-(8+Math.random()*13)+"px";
-
-flake.style.opacity=
-.3+Math.random()*.6;
-
-flake.style.animationDuration=
-(5+Math.random()*8)+"s";
-
-document.body.appendChild(flake);
-
-setTimeout(()=>{
-flake.remove();
-},14000);
-
-}
-
-setInterval(snow,180);
-
-/* INITIAL RENDER */
-
-render();
 
 </script>
+
 </body>
 </html>
