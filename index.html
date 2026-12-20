@@ -6,66 +6,346 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#641d27">
 <title>For Leah — A Little Christmas Countdown</title>
+
 <style>
 :root{--red:#8e2937;--deep:#35151d;--green:#244b3b;--gold:#e8c477;--cream:#fff5e5}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#63303a 0%,#25131b 65%,#160e14 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh;overflow-x:hidden}
-body.gift-open main,body.gift-open .lights{filter:blur(13px) brightness(.48);transform:scale(.985)}
+
+body{
+margin:0;
+background:radial-gradient(ellipse at top,#63303a 0%,#25131b 65%,#160e14 100%);
+color:var(--cream);
+font-family:Georgia,'Times New Roman',serif;
+min-height:100vh;
+overflow-x:hidden
+}
+
+body.gift-open main,body.gift-open .lights{
+filter:blur(13px) brightness(.48);
+transform:scale(.985)
+}
+
 main,.lights{transition:filter .8s ease,transform .8s ease}
-.lights{position:fixed;top:0;left:0;width:100%;height:55px;display:flex;justify-content:space-around;z-index:2;pointer-events:none}
-.lights span{width:11px;height:17px;border-radius:50%;background:#f6d68a;box-shadow:0 0 15px 5px #f5d28a;animation:twinkle 2s infinite alternate}
-.lights span:nth-child(2n){background:#d66b6b;box-shadow:0 0 15px 5px #d66b6b;animation-delay:.8s}
-.lights span:nth-child(3n){background:#80ad83;box-shadow:0 0 15px 5px #80ad83;animation-delay:1.2s}
-@keyframes twinkle{from{opacity:.45}to{opacity:1}}
-main{position:relative;z-index:1;max-width:950px;margin:auto;padding:90px 22px 70px;text-align:center}
-.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:12px}
-h1{font-size:clamp(38px,7vw,68px);font-weight:normal;margin:18px 0;color:#ffe8b7;text-shadow:0 3px 20px #e4a95b44}
-.intro{max-width:720px;margin:0 auto 35px;font-size:18px;line-height:1.8;color:#f8e5d5}
-.divider{color:var(--gold);font-size:22px;margin:25px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
-.gift{position:relative;min-height:190px;padding:25px 15px;border:1px solid #d9b66b66;border-radius:17px;background:linear-gradient(145deg,#85313e,#48202c);box-shadow:0 12px 35px #0004;cursor:pointer;transition:transform .3s,box-shadow .3s;overflow:hidden}
-.gift:hover:not(.locked){transform:translateY(-6px);box-shadow:0 16px 35px #0007,0 0 22px #e7c47833}
-.gift.locked{opacity:.75;cursor:not-allowed;filter:saturate(.8)}
-.gift.opened{background:linear-gradient(145deg,#315844,#1c382c)}
-.gift .date{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#f2d69a}
-.gift .emoji{font-size:43px;margin:15px 0}
-.gift h2{font-size:21px;font-weight:normal;margin:5px 0}
-.gift p{font-size:13px;color:#ead4c5;margin:8px 0}
-.status{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f2d69a;margin-top:12px}
-footer{margin-top:45px;color:#c8a99c;font-size:13px}
-.snow{position:fixed;top:-20px;color:white;z-index:5;pointer-events:none;animation:fall linear forwards;text-shadow:0 0 8px white}
-@keyframes fall{to{transform:translateY(110vh) translateX(30px);opacity:.15}}
-.modal-backdrop{position:fixed;inset:0;background:#100910aa;backdrop-filter:blur(7px);z-index:10;display:none;align-items:center;justify-content:center;padding:18px;opacity:0;transition:opacity .6s}
-.modal-backdrop.show{display:flex;opacity:1}
-.modal{position:relative;max-width:650px;width:100%;max-height:90vh;overflow:auto;background:linear-gradient(145deg,#fff5e5,#f0dfc7);color:#4a2930;border:2px solid #d8b56b;border-radius:18px;padding:35px 28px;box-shadow:0 0 55px #f0c77b55,0 25px 80px #0009;animation:paperIn .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes paperIn{from{opacity:0;transform:translateY(25px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal h2{font-size:30px;font-weight:normal;color:#7b2937;margin:0 0 15px}
-.modal p{font-size:17px;line-height:1.8;white-space:pre-line}
-.close{position:sticky;float:right;top:0;border:0;background:#7b2937;color:white;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer}
-.letter-image{width:100%;max-height:65vh;object-fit:contain;border-radius:8px;cursor:zoom-in;box-shadow:0 8px 25px #0002}
-.zoom-controls{display:flex;justify-content:center;gap:12px;margin:12px}
-.zoom-controls button{background:#7b2937;color:white;border:0;border-radius:20px;padding:8px 15px;cursor:pointer}
-.lightbox{position:fixed;inset:0;background:#090609ed;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}
+
+.lights{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:55px;
+display:flex;
+justify-content:space-around;
+z-index:2;
+pointer-events:none
+}
+
+.lights span{
+width:11px;
+height:17px;
+border-radius:50%;
+background:#f6d68a;
+box-shadow:0 0 15px 5px #f5d28a;
+animation:twinkle 2s infinite alternate
+}
+
+.lights span:nth-child(2n){
+background:#d66b6b;
+box-shadow:0 0 15px 5px #d66b6b;
+animation-delay:.8s
+}
+
+.lights span:nth-child(3n){
+background:#80ad83;
+box-shadow:0 0 15px 5px #80ad83;
+animation-delay:1.2s
+}
+
+@keyframes twinkle{
+from{opacity:.45}
+to{opacity:1}
+}
+
+main{
+position:relative;
+z-index:1;
+max-width:950px;
+margin:auto;
+padding:90px 22px 70px;
+text-align:center
+}
+
+.eyebrow{
+color:var(--gold);
+letter-spacing:4px;
+text-transform:uppercase;
+font-size:12px
+}
+
+h1{
+font-size:clamp(38px,7vw,68px);
+font-weight:normal;
+margin:18px 0;
+color:#ffe8b7;
+text-shadow:0 3px 20px #e4a95b44
+}
+
+.intro{
+max-width:720px;
+margin:0 auto 35px;
+font-size:18px;
+line-height:1.8;
+color:#f8e5d5
+}
+
+.divider{
+color:var(--gold);
+font-size:22px;
+margin:25px
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:18px;
+margin-top:35px
+}
+
+.gift{
+position:relative;
+min-height:190px;
+padding:25px 15px;
+border:1px solid #d9b66b66;
+border-radius:17px;
+background:linear-gradient(145deg,#85313e,#48202c);
+box-shadow:0 12px 35px #0004;
+cursor:pointer;
+transition:transform .3s,box-shadow .3s;
+overflow:hidden
+}
+
+.gift:hover:not(.locked){
+transform:translateY(-6px);
+box-shadow:0 16px 35px #0007,0 0 22px #e7c47833
+}
+
+.gift.locked{
+opacity:.75;
+cursor:not-allowed;
+filter:saturate(.8)
+}
+
+.gift.opened{
+background:linear-gradient(145deg,#315844,#1c382c)
+}
+
+.gift .date{
+font-size:12px;
+letter-spacing:3px;
+text-transform:uppercase;
+color:#f2d69a
+}
+
+.gift .emoji{
+font-size:43px;
+margin:15px 0
+}
+
+.gift h2{
+font-size:21px;
+font-weight:normal;
+margin:5px 0
+}
+
+.gift p{
+font-size:13px;
+color:#ead4c5;
+margin:8px 0
+}
+
+.status{
+font-size:11px;
+letter-spacing:2px;
+text-transform:uppercase;
+color:#f2d69a;
+margin-top:12px
+}
+
+.countdown{
+font-size:15px;
+color:#f2d69a;
+margin-top:12px;
+font-weight:bold;
+letter-spacing:1px
+}
+
+footer{
+margin-top:45px;
+color:#c8a99c;
+font-size:13px
+}
+
+.snow{
+position:fixed;
+top:-20px;
+color:white;
+z-index:5;
+pointer-events:none;
+animation:fall linear forwards;
+text-shadow:0 0 8px white
+}
+
+@keyframes fall{
+to{transform:translateY(110vh) translateX(30px);opacity:.15}
+}
+
+.modal-backdrop{
+position:fixed;
+inset:0;
+background:#100910aa;
+backdrop-filter:blur(7px);
+z-index:10;
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+opacity:0;
+transition:opacity .6s
+}
+
+.modal-backdrop.show{
+display:flex;
+opacity:1
+}
+
+.modal{
+position:relative;
+max-width:650px;
+width:100%;
+max-height:90vh;
+overflow:auto;
+background:linear-gradient(145deg,#fff5e5,#f0dfc7);
+color:#4a2930;
+border:2px solid #d8b56b;
+border-radius:18px;
+padding:35px 28px;
+box-shadow:0 0 55px #f0c77b55,0 25px 80px #0009;
+animation:paperIn .8s cubic-bezier(.2,.8,.2,1) both
+}
+
+@keyframes paperIn{
+from{opacity:0;transform:translateY(25px) scale(.9)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.modal h2{
+font-size:30px;
+font-weight:normal;
+color:#7b2937;
+margin:0 0 15px
+}
+
+.modal p{
+font-size:17px;
+line-height:1.8;
+white-space:pre-line
+}
+
+.close{
+position:sticky;
+float:right;
+top:0;
+border:0;
+background:#7b2937;
+color:white;
+border-radius:50%;
+width:34px;
+height:34px;
+font-size:20px;
+cursor:pointer
+}
+
+.letter-image{
+width:100%;
+max-height:65vh;
+object-fit:contain;
+border-radius:8px;
+cursor:zoom-in;
+box-shadow:0 8px 25px #0002
+}
+
+.zoom-controls{
+display:flex;
+justify-content:center;
+gap:12px;
+margin:12px
+}
+
+.zoom-controls button{
+background:#7b2937;
+color:white;
+border:0;
+border-radius:20px;
+padding:8px 15px;
+cursor:pointer
+}
+
+.lightbox{
+position:fixed;
+inset:0;
+background:#090609ed;
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:15px
+}
+
 .lightbox.show{display:flex}
-.lightbox img{max-width:95vw;max-height:95vh;object-fit:contain;transition:transform .2s}
-@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.gift{min-height:165px;padding:18px 9px}.gift h2{font-size:18px}.intro{font-size:16px}}
-@media(max-width:400px){.grid{grid-template-columns:1fr 1fr}}
+
+.lightbox img{
+max-width:95vw;
+max-height:95vh;
+object-fit:contain;
+transition:transform .2s
+}
+
+@media(max-width:650px){
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.gift{min-height:165px;padding:18px 9px}
+.gift h2{font-size:18px}
+.intro{font-size:16px}
+}
+
+@media(max-width:400px){
+.grid{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
+
 <body>
+
 <div class="lights" aria-hidden="true">
-<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
+<span></span><span></span><span></span><span></span>
 </div>
 
 <main>
+
 <div class="eyebrow">A little Christmas surprise</div>
+
 <h1>For my Leah ❤️</h1>
+
 <div class="intro">
 Hey my love!! You're litweally the best girl in the world. You make me so so so so happy, and I love you to death. I genuinely couldn't ask for a better girlfriend, so I made you a small little advent calendar for the last 5 days of Christmas (plus a little extra because you deserve it hehe). I hope you like all your little gifts, baby. I love you so so much. MWAH MWAH MWAH ❤️❤️
 </div>
+
 <div class="divider">✦ ❄ ✦</div>
+
 <div class="grid" id="giftGrid"></div>
+
 <footer>Made with all my love, just for you. ❤️</footer>
+
 </main>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -83,13 +363,52 @@ Hey my love!! You're litweally the best girl in the world. You make me so so so 
 <audio id="musicDeckB" preload="auto"></audio>
 
 <script>
+
 const gifts=[
-{day:20,title:"The long awaited letter...",emoji:"💌",description:"it finally happened i Finally finished the letter my love..",image:"handwritten-letter.jpg",song:"music/letter-song.mp3",content:""},
-{day:21,title:"A little something for you",emoji:"🎁",description:"A surprise, picked just for you.",content:"A little gift for the girl who makes every day better. I love you, baby. ❤️"},
-{day:22,title:"A memory",emoji:"📸",description:"Something I want us to remember.",content:"Every moment with you means so much to me. I can't wait to make a million more memories together."},
-{day:23,title:"Just for you",emoji:"✨",description:"Because you deserve all the love.",content:"You deserve the world, Leah. I hope I can keep making you smile, even on your hardest days. ❤️"},
-{day:24,title:"Christmas Eve",emoji:"🎄",description:"A little Christmas magic.",content:"Merry Christmas Eve, my love!! I wish I could be right there with you. Sending you the biggest hug and a million kisses."},
-{day:25,title:"Merry Christmas, baby!",emoji:"❤️",description:"One last little surprise.",content:"MERRY CHRISTMAS, MY LOVE!! Thank you for being you, for making me happy, and for being the best girlfriend I could ever ask for. I love you so so much. MWAH!! ❤️❤️"}
+{
+day:20,
+title:"The long awaited letter...",
+emoji:"💌",
+description:"it finally happened i Finally finished the letter my love..",
+image:"handwritten-letter.jpg",
+song:"music/letter-song.mp3",
+content:""
+},
+{
+day:21,
+title:"A little something for you",
+emoji:"🎁",
+description:"A surprise, picked just for you.",
+content:"A little gift for the girl who makes every day better. I love you, baby. ❤️"
+},
+{
+day:22,
+title:"A memory",
+emoji:"📸",
+description:"Something I want us to remember.",
+content:"Every moment with you means so much to me. I can't wait to make a million more memories together."
+},
+{
+day:23,
+title:"Just for you",
+emoji:"✨",
+description:"Because you deserve all the love.",
+content:"You deserve the world, Leah. I hope I can keep making you smile, even on your hardest days. ❤️"
+},
+{
+day:24,
+title:"Christmas Eve",
+emoji:"🎄",
+description:"A little Christmas magic.",
+content:"Merry Christmas Eve, my love!! I wish I could be right there with you. Sending you the biggest hug and a million kisses."
+},
+{
+day:25,
+title:"Merry Christmas, baby!",
+emoji:"❤️",
+description:"One last little surprise.",
+content:"MERRY CHRISTMAS, MY LOVE!! Thank you for being you, for making me happy, and for being the best girlfriend I could ever ask for. I love you so so much. MWAH!! ❤️❤️"
+}
 ];
 
 const grid=document.getElementById("giftGrid");
@@ -105,129 +424,441 @@ const playlist=[
 "music/christmas-4.mp3",
 "music/christmas-5.mp3"
 ];
+
 const letterSong="music/letter-song.mp3";
-let activeDeck=deckA, musicStarted=false, currentSrc="", playlistIndex=0, fadeTimer=null, currentGift=null;
+
+let activeDeck=deckA;
+let musicStarted=false;
+let currentSrc="";
+let playlistIndex=0;
+let fadeTimer=null;
+let currentGift=null;
+
+/* NEW YORK TIME */
 
 function newYorkNow(){
-const parts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",hourCycle:"h23"}).formatToParts(new Date());
-const p={};parts.forEach(x=>p[x.type]=Number(x.value));
-return {year:p.year,month:p.month,day:p.day,hour:p.hour};
+const parts=new Intl.DateTimeFormat("en-US",{
+timeZone:"America/New_York",
+year:"numeric",
+month:"numeric",
+day:"numeric",
+hour:"numeric",
+hourCycle:"h23"
+}).formatToParts(new Date());
+
+const p={};
+parts.forEach(x=>p[x.type]=Number(x.value));
+
+return {
+year:p.year,
+month:p.month,
+day:p.day,
+hour:p.hour
+};
 }
+
+/* EXACT MIDNIGHT UNLOCK TIME */
+
+function getUnlockTime(gift){
+return new Date(
+`2026-12-${String(gift.day).padStart(2,"0")}T00:00:00-05:00`
+);
+}
+
 function unlocked(gift){
-const now=newYorkNow();
-const today=now.year*10000+now.month*100+now.day;
-return today>=20261200+gift.day;
+return Date.now()>=getUnlockTime(gift).getTime();
 }
-function opened(day){return localStorage.getItem("leah-gift-"+day)==="yes"}
+
+function countdown(gift){
+const remaining=getUnlockTime(gift).getTime()-Date.now();
+
+if(remaining<=0)return "UNLOCKED! ✨";
+
+const days=Math.floor(remaining/86400000);
+const hours=Math.floor((remaining%86400000)/3600000);
+const minutes=Math.floor((remaining%3600000)/60000);
+const seconds=Math.floor((remaining%60000)/1000);
+
+return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+function opened(day){
+return localStorage.getItem("leah-gift-"+day)==="yes";
+}
+
+/* RENDER GIFTS */
+
 function render(){
 grid.innerHTML="";
+
 gifts.forEach(g=>{
-const canOpen=unlocked(g),wasOpened=opened(g.day);
+
+const canOpen=unlocked(g);
+const wasOpened=opened(g.day);
+
 const card=document.createElement("div");
-card.className="gift"+(!canOpen?" locked":"")+(wasOpened?" opened":"");
+
+card.className=
+"gift"+
+(!canOpen?" locked":"")+
+(wasOpened?" opened":"");
 
 if(canOpen){
-card.innerHTML=`<div class="date">December ${g.day}</div><div class="emoji">${g.emoji}</div><h2>${g.title}</h2><p>${g.description}</p><div class="status">${wasOpened?"Opened ❤️":"Open your gift ✨"}</div>`;
+
+card.innerHTML=`
+<div class="date">December ${g.day}</div>
+<div class="emoji">${g.emoji}</div>
+<h2>${g.title}</h2>
+<p>${g.description}</p>
+<div class="status">
+${wasOpened?"Opened ❤️":"Open your gift ✨"}
+</div>
+`;
+
 card.onclick=()=>openGift(g);
+
 }else{
-card.innerHTML=`<div class="date">December ${g.day}</div><div class="emoji">${g.emoji}</div><h2>HEHEHE NICE TRY 🤨</h2><p>This present is classified. Come back later, silly! 🤫🎁</p><div class="status">Locked 🔒</div>`;
+
+card.innerHTML=`
+<div class="date">December ${g.day}</div>
+<div class="emoji">${g.emoji}</div>
+<h2>???</h2>
+<p>You'll have to wait and see... 🤫</p>
+<div class="status">LOCKED 🔒</div>
+<div class="countdown" data-day="${g.day}">
+${countdown(g)}
+</div>
+`;
+
 }
+
 grid.appendChild(card);
+
 });
 }
+
+/* LIVE COUNTDOWN */
+
+function updateCountdowns(){
+
+let needsRender=false;
+
+document.querySelectorAll(".countdown").forEach(el=>{
+
+const gift=gifts.find(
+g=>g.day===Number(el.dataset.day)
+);
+
+if(!gift)return;
+
+if(unlocked(gift)){
+needsRender=true;
+}else{
+el.textContent=countdown(gift);
+}
+
+});
+
+if(needsRender){
+render();
+}
+
+}
+
+setInterval(updateCountdowns,1000);
+
+/* MUSIC */
+
 function crossfadeTo(src,loop=false,duration=3000){
+
 if(!src)return;
+
 if(currentSrc===src&&musicStarted)return;
+
 clearInterval(fadeTimer);
+
 const incoming=activeDeck===deckA?deckB:deckA;
-incoming.pause();incoming.src=src;incoming.currentTime=0;incoming.loop=loop;incoming.volume=0;
+
+incoming.pause();
+incoming.src=src;
+incoming.currentTime=0;
+incoming.loop=loop;
+incoming.volume=0;
+
 incoming.play().then(()=>{
+
 const outgoing=activeDeck;
 const start=Date.now();
 const from=outgoing.volume||0.48;
+
 fadeTimer=setInterval(()=>{
-const progress=Math.min(1,(Date.now()-start)/duration);
+
+const progress=Math.min(
+1,
+(Date.now()-start)/duration
+);
+
 incoming.volume=Math.min(.5,.5*progress);
 outgoing.volume=Math.max(0,from*(1-progress));
-if(progress>=1){clearInterval(fadeTimer);outgoing.pause();outgoing.volume=.0;activeDeck=incoming;currentSrc=src;musicStarted=true}
-},50);
-}).catch(()=>{});
-}
-function startMusic(){
-if(musicStarted)return;
-playlistIndex=Math.floor(Math.random()*playlist.length);
-crossfadeTo(playlist[playlistIndex],false,2500);
-}
-function nextTrack(){
-playlistIndex=(playlistIndex+1)%playlist.length;
-crossfadeTo(playlist[playlistIndex],false,3500);
-}
-deckA.addEventListener("ended",()=>{if(currentSrc!==letterSong)nextTrack()});
-deckB.addEventListener("ended",()=>{if(currentSrc!==letterSong)nextTrack()});
-function playGiftMusic(g){
-if(g.day===20)crossfadeTo(letterSong,true,3000);
-else nextTrack();
-}
-function unlockMusicFromInteraction(){startMusic()}
-window.addEventListener("load",startMusic);
-document.addEventListener("pointerdown",unlockMusicFromInteraction,{once:true});
-document.addEventListener("keydown",unlockMusicFromInteraction,{once:true});
 
-function openGift(g){
-if(!unlocked(g))return;
-currentGift=g;
-unlockMusicFromInteraction();
-document.body.classList.add("gift-open");
-localStorage.setItem("leah-gift-"+g.day,"yes");
-modalContent.innerHTML="";
-const heading=document.createElement("h2");heading.textContent=g.title;modalContent.appendChild(heading);
-if(g.image){
-const img=document.createElement("img");
-img.src=g.image;img.alt="Your handwritten letter";img.className="letter-image";
-img.onclick=()=>openLightbox(g.image);modalContent.appendChild(img);
-const controls=document.createElement("div");controls.className="zoom-controls";
-const zoomIn=document.createElement("button");zoomIn.textContent="Zoom in";
-const zoomOut=document.createElement("button");zoomOut.textContent="Zoom out";
-let scale=1;
-zoomIn.onclick=()=>{scale=Math.min(3,scale+.25);img.style.transform=`scale(${scale})`};
-zoomOut.onclick=()=>{scale=Math.max(1,scale-.25);img.style.transform=`scale(${scale})`};
-controls.append(zoomIn,zoomOut);modalContent.appendChild(controls);
+if(progress>=1){
+
+clearInterval(fadeTimer);
+
+outgoing.pause();
+outgoing.volume=0;
+
+activeDeck=incoming;
+currentSrc=src;
+musicStarted=true;
+
+}
+
+},50);
+
+}).catch(()=>{});
+
+}
+
+function startMusic(){
+
+if(musicStarted)return;
+
+playlistIndex=Math.floor(
+Math.random()*playlist.length
+);
+
+crossfadeTo(
+playlist[playlistIndex],
+false,
+2500
+);
+
+}
+
+function nextTrack(){
+
+playlistIndex=(playlistIndex+1)%playlist.length;
+
+crossfadeTo(
+playlist[playlistIndex],
+false,
+3500
+);
+
+}
+
+deckA.addEventListener("ended",()=>{
+if(currentSrc!==letterSong)nextTrack();
+});
+
+deckB.addEventListener("ended",()=>{
+if(currentSrc!==letterSong)nextTrack();
+});
+
+function playGiftMusic(g){
+
+if(g.day===20){
+crossfadeTo(letterSong,true,3000);
 }else{
-const p=document.createElement("p");p.textContent=g.content;modalContent.appendChild(p);
-}
-modalBackdrop.style.display="flex";
-requestAnimationFrame(()=>modalBackdrop.classList.add("show"));
-playGiftMusic(g);
-render();
-}
-function closeGift(){
-modalBackdrop.classList.remove("show");
-document.body.classList.remove("gift-open");
-setTimeout(()=>{modalBackdrop.style.display="none";modalContent.innerHTML=""},600);
-currentGift=null;
 nextTrack();
 }
-modalBackdrop.addEventListener("click",e=>{if(e.target===modalBackdrop)closeGift()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeGift();closeLightbox()}});
-function openLightbox(src){
-const box=document.getElementById("lightbox");
-document.getElementById("lightboxImage").src=src;
-box.classList.add("show");
+
 }
-function closeLightbox(){document.getElementById("lightbox").classList.remove("show")}
+
+function unlockMusicFromInteraction(){
+startMusic();
+}
+
+window.addEventListener("load",startMusic);
+
+document.addEventListener(
+"pointerdown",
+unlockMusicFromInteraction,
+{once:true}
+);
+
+document.addEventListener(
+"keydown",
+unlockMusicFromInteraction,
+{once:true}
+);
+
+/* OPEN GIFT */
+
+function openGift(g){
+
+if(!unlocked(g))return;
+
+currentGift=g;
+
+unlockMusicFromInteraction();
+
+document.body.classList.add("gift-open");
+
+localStorage.setItem(
+"leah-gift-"+g.day,
+"yes"
+);
+
+modalContent.innerHTML="";
+
+const heading=document.createElement("h2");
+heading.textContent=g.title;
+
+modalContent.appendChild(heading);
+
+if(g.image){
+
+const img=document.createElement("img");
+
+img.src=g.image;
+img.alt="Your handwritten letter";
+img.className="letter-image";
+
+img.onclick=()=>openLightbox(g.image);
+
+modalContent.appendChild(img);
+
+const controls=document.createElement("div");
+controls.className="zoom-controls";
+
+const zoomIn=document.createElement("button");
+zoomIn.textContent="Zoom in";
+
+const zoomOut=document.createElement("button");
+zoomOut.textContent="Zoom out";
+
+let scale=1;
+
+zoomIn.onclick=()=>{
+scale=Math.min(3,scale+.25);
+img.style.transform=`scale(${scale})`;
+};
+
+zoomOut.onclick=()=>{
+scale=Math.max(1,scale-.25);
+img.style.transform=`scale(${scale})`;
+};
+
+controls.append(zoomIn,zoomOut);
+
+modalContent.appendChild(controls);
+
+}else{
+
+const p=document.createElement("p");
+p.textContent=g.content;
+
+modalContent.appendChild(p);
+
+}
+
+modalBackdrop.style.display="flex";
+
+requestAnimationFrame(()=>{
+modalBackdrop.classList.add("show");
+});
+
+playGiftMusic(g);
+
+render();
+
+}
+
+/* CLOSE GIFT */
+
+function closeGift(){
+
+modalBackdrop.classList.remove("show");
+
+document.body.classList.remove("gift-open");
+
+setTimeout(()=>{
+
+modalBackdrop.style.display="none";
+modalContent.innerHTML="";
+
+},600);
+
+currentGift=null;
+
+nextTrack();
+
+}
+
+modalBackdrop.addEventListener("click",e=>{
+
+if(e.target===modalBackdrop){
+closeGift();
+}
+
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+closeGift();
+closeLightbox();
+}
+
+});
+
+/* LETTER LIGHTBOX */
+
+function openLightbox(src){
+
+const box=document.getElementById("lightbox");
+
+document.getElementById("lightboxImage").src=src;
+
+box.classList.add("show");
+
+}
+
+function closeLightbox(){
+
+document.getElementById("lightbox").classList.remove("show");
+
+}
+
+/* SNOW */
 
 function snow(){
+
 const flake=document.createElement("div");
-flake.className="snow";flake.textContent=["❄","✦","❅"][Math.floor(Math.random()*3)];
+
+flake.className="snow";
+
+flake.textContent=["❄","✦","❅"][
+Math.floor(Math.random()*3)
+];
+
 flake.style.left=Math.random()*100+"vw";
-flake.style.fontSize=(8+Math.random()*13)+"px";
-flake.style.opacity=.3+Math.random()*.6;
-flake.style.animationDuration=(5+Math.random()*8)+"s";
+
+flake.style.fontSize=
+(8+Math.random()*13)+"px";
+
+flake.style.opacity=
+.3+Math.random()*.6;
+
+flake.style.animationDuration=
+(5+Math.random()*8)+"s";
+
 document.body.appendChild(flake);
-setTimeout(()=>flake.remove(),14000);
+
+setTimeout(()=>{
+flake.remove();
+},14000);
+
 }
+
 setInterval(snow,180);
+
+/* INITIAL RENDER */
+
 render();
+
 </script>
 </body>
 </html>
