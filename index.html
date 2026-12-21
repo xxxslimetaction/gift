@@ -278,7 +278,7 @@ h1 {
   cursor: pointer;
   border: 1px solid rgba(240, 213, 155, 0.38);
   background:
-    radial-gradient(circle at top right, rgba(240, 213, 155, 0.03), transparent 55%),
+    radial-gradient(circle at top right, rgba(240, 213, 155, 0.12), transparent 55%),
     linear-gradient(150deg, rgba(255, 250, 240, 0.11), rgba(255, 248, 238, 0.035));
 }
 
@@ -668,6 +668,19 @@ h1 {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
+.spotify-open-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(240, 213, 155, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
 .spotify-footer {
   margin: 14px 0 0;
   text-align: center;
@@ -802,9 +815,12 @@ footer span {
 <audio id="audioA" preload="auto"></audio>
 <audio id="audioB" preload="auto"></audio>
 <audio id="letterAudio" preload="auto" loop></audio>
+<audio id="memoryAudio" preload="auto" loop></audio>
 
 <script>
 /* GIFT INFORMATION */
+
+const SPOTIFY_PLAYLIST_ID = "1XWWLnodLjpVKTHhcOraLW";
 
 const gifts = [
   {
@@ -827,7 +843,7 @@ const gifts = [
   {
     day: 21,
     emoji: "🎁",
-    title: "A little something for you",
+    title: "The long awaited Playlist..",
     description: "A surprise, picked just for you.",
     content: `
       <p>A little gift for the girl who makes every day better.</p>
@@ -844,12 +860,20 @@ const gifts = [
         </div>
 
         <iframe
-          src="https://open.spotify.com/embed/playlist/1XWWLnodLjpVKTHhcOraLW?utm_source=generator&theme=0"
+          src="https://open.spotify.com/embed/playlist/${SPOTIFY_PLAYLIST_ID}?utm_source=generator&theme=0"
           height="380"
           allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
           title="A playlist for Leah">
         </iframe>
+
+        <a
+          class="spotify-open-link"
+          href="https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}"
+          target="_blank"
+          rel="noopener noreferrer">
+          Open in Spotify ↗
+        </a>
 
         <p class="spotify-footer">Made with love, just for you ♡</p>
       </div>
@@ -1065,6 +1089,7 @@ const modalOverlay = document.getElementById("modalOverlay");
 const modalDate = document.getElementById("modalDate");
 const modalTitle = document.getElementById("modalTitle");
 const modalContent = document.getElementById("modalContent");
+let isOpeningGift = false;
 
 function showGiftModal(gift) {
   markGiftOpened(gift.day);
@@ -1080,20 +1105,26 @@ function showGiftModal(gift) {
 
   if (gift.day === 20) {
     switchToLetterMusic();
+  } else if (gift.day === 22) {
+    switchToMemoryMusic();
   } else {
     switchToBackgroundMusic();
   }
 }
 
 function openGift(gift, cardEl) {
-  if (!isUnlocked(gift)) return;
+  if (!isUnlocked(gift) || isOpeningGift) return;
 
   const isFirstTime = !getOpenedGifts().includes(gift.day);
 
   if (isFirstTime && cardEl) {
+    isOpeningGift = true;
     cardEl.classList.add("unwrapping");
     launchGiftBurst(cardEl);
-    setTimeout(() => showGiftModal(gift), 550);
+    setTimeout(() => {
+      showGiftModal(gift);
+      isOpeningGift = false;
+    }, 550);
   } else {
     showGiftModal(gift);
   }
@@ -1143,7 +1174,7 @@ function closeLightbox() {
 lightbox.addEventListener("click", closeLightbox);
 
 
-/* BACKGROUND MUSIC (AMBIENT & QUIET) */
+/* BACKGROUND MUSIC (AMBIENT & QUIET, FOCUS-AWARE, SINGLE-INSTANCE GUARDED) */
 
 const backgroundTracks = [
   "music/christmas-1.mp3",
@@ -1156,8 +1187,10 @@ const backgroundTracks = [
 const audioA = document.getElementById("audioA");
 const audioB = document.getElementById("audioB");
 const letterAudio = document.getElementById("letterAudio");
+const memoryAudio = document.getElementById("memoryAudio");
 
 letterAudio.src = "music/letter-song.mp3";
+memoryAudio.src = "music/memory-song.mp3";
 
 let activeAudio = audioA;
 let inactiveAudio = audioB;
@@ -1165,21 +1198,37 @@ let currentTrack = "";
 let musicStarted = false;
 let musicMode = "background";
 let isMuted = false;
+let isSwitchingTrack = false;
+let isFocused = !document.hidden;
 
 try {
   isMuted = localStorage.getItem("leahMusicMuted") === "true";
 } catch {}
 
-const fadeTimers = new WeakMap();
+const fadeTimers = new Map();
 
 const MUSIC_VOLUME = 0.03;
-const LETTER_VOLUME = 0.03;
-const FADE_DURATION = 3000;
+const LETTER_VOLUME = 0.06;
+const MEMORY_VOLUME = 0.05;
+const FADE_DURATION = 2200;
+
+function getTargetVolumeForMode(mode) {
+  if (mode === "letter") return LETTER_VOLUME;
+  if (mode === "memory") return MEMORY_VOLUME;
+  return MUSIC_VOLUME;
+}
+
+function getModeAudioElement(mode) {
+  if (mode === "letter") return letterAudio;
+  if (mode === "memory") return memoryAudio;
+  return activeAudio;
+}
 
 function applyMuteState() {
   audioA.muted = isMuted;
   audioB.muted = isMuted;
   letterAudio.muted = isMuted;
+  memoryAudio.muted = isMuted;
 
   const muteBtn = document.getElementById("muteBtn");
   const muteIcon = document.getElementById("muteIcon");
@@ -1202,8 +1251,14 @@ document.getElementById("muteBtn").addEventListener("click", event => {
   } catch {}
   applyMuteState();
 
-  if (!isMuted && !musicStarted) {
-    startMusic();
+  if (!isMuted && isFocused) {
+    if (!musicStarted) {
+      startMusic();
+    } else {
+      const el = getModeAudioElement(musicMode);
+      if (el.paused) el.play().catch(() => {});
+      fadeAudio(el, getTargetVolumeForMode(musicMode), 1200);
+    }
   }
 });
 
@@ -1223,7 +1278,7 @@ function fadeAudio(audio, targetVolume, duration, onComplete) {
   const existing = fadeTimers.get(audio);
   if (existing) clearInterval(existing);
 
-  const startVolume = audio.volume;
+  const startVolume = Number.isFinite(audio.volume) ? audio.volume : 0;
   const difference = targetVolume - startVolume;
   const steps = Math.max(1, Math.floor(duration / 50));
   let step = 0;
@@ -1248,10 +1303,35 @@ function fadeAudio(audio, targetVolume, duration, onComplete) {
   fadeTimers.set(audio, timer);
 }
 
+function stopBackgroundAudios() {
+  [audioA, audioB].forEach(el => {
+    const t = fadeTimers.get(el);
+    if (t) {
+      clearInterval(t);
+      fadeTimers.delete(el);
+    }
+    el.pause();
+    el.volume = 0;
+  });
+}
+
+function stopSpecialAudio(audio, fadeMs = 1200) {
+  if (audio.paused && audio.volume === 0) return;
+  fadeAudio(audio, 0, fadeMs, () => {
+    audio.pause();
+    audio.volume = 0;
+  });
+}
+
 function startBackgroundTrack() {
+  if (isSwitchingTrack || !isFocused) return;
+  isSwitchingTrack = true;
+
   const track = chooseRandomTrack();
   currentTrack = track;
 
+  inactiveAudio.pause();
+  inactiveAudio.currentTime = 0;
   inactiveAudio.src = track;
   inactiveAudio.volume = 0;
   inactiveAudio.loop = false;
@@ -1264,38 +1344,47 @@ function startBackgroundTrack() {
 
       fadeAudio(inactiveAudio, MUSIC_VOLUME, FADE_DURATION);
 
-      if (!previousAudio.paused) {
-        fadeAudio(previousAudio, 0, 2000, () => {
+      if (previousAudio !== inactiveAudio && !previousAudio.paused) {
+        fadeAudio(previousAudio, 0, 1400, () => {
           previousAudio.pause();
           previousAudio.currentTime = 0;
         });
       }
 
-      const oldActive = activeAudio;
       activeAudio = inactiveAudio;
-      inactiveAudio = oldActive;
+      inactiveAudio = previousAudio === inactiveAudio ? (inactiveAudio === audioA ? audioB : audioA) : previousAudio;
 
       musicStarted = true;
-    }).catch(() => {});
+      isSwitchingTrack = false;
+    }).catch(() => {
+      isSwitchingTrack = false;
+    });
+  } else {
+    isSwitchingTrack = false;
   }
 }
 
 function startMusic() {
-  if (musicStarted) return;
+  if (musicStarted || isSwitchingTrack || !isFocused) return;
   startBackgroundTrack();
 }
 
 function switchToBackgroundMusic() {
-  if (musicMode === "background") return;
-
   musicMode = "background";
-  fadeAudio(letterAudio, 0, 1200, () => {
-    letterAudio.pause();
-  });
+
+  stopSpecialAudio(letterAudio, 1200);
+  stopSpecialAudio(memoryAudio, 1200);
+
+  if (!isFocused) return;
 
   if (!musicStarted) {
     startMusic();
     return;
+  }
+
+  if (inactiveAudio !== activeAudio) {
+    inactiveAudio.pause();
+    inactiveAudio.volume = 0;
   }
 
   if (activeAudio.paused) {
@@ -1305,41 +1394,93 @@ function switchToBackgroundMusic() {
   fadeAudio(activeAudio, MUSIC_VOLUME, FADE_DURATION);
 }
 
-function switchToLetterMusic() {
-  musicMode = "letter";
+function switchToSpecialMusic(audioEl, modeName, targetVolume) {
+  if (musicMode === modeName && !audioEl.paused) return;
+  musicMode = modeName;
 
-  if (!musicStarted) {
-    startMusic();
-  }
+  stopBackgroundAudios();
+  if (audioEl !== letterAudio) stopSpecialAudio(letterAudio, 900);
+  if (audioEl !== memoryAudio) stopSpecialAudio(memoryAudio, 900);
+  musicStarted = true;
 
-  letterAudio.currentTime = 0;
-  letterAudio.volume = 0;
+  if (!isFocused) return;
 
-  letterAudio.play().then(() => {
-    fadeAudio(letterAudio, LETTER_VOLUME, FADE_DURATION);
-    fadeAudio(activeAudio, 0, 2000);
+  audioEl.currentTime = 0;
+  audioEl.volume = 0;
+
+  audioEl.play().then(() => {
+    fadeAudio(audioEl, targetVolume, FADE_DURATION);
   }).catch(() => {});
 }
 
+function switchToLetterMusic() {
+  switchToSpecialMusic(letterAudio, "letter", LETTER_VOLUME);
+}
+
+function switchToMemoryMusic() {
+  switchToSpecialMusic(memoryAudio, "memory", MEMORY_VOLUME);
+}
+
+function handleFocusLost() {
+  if (!isFocused) return;
+  isFocused = false;
+
+  [audioA, audioB, letterAudio, memoryAudio].forEach(el => {
+    if (!el.paused) {
+      fadeAudio(el, 0, 700, () => {
+        el.pause();
+      });
+    }
+  });
+}
+
+function handleFocusGained() {
+  if (isFocused) return;
+  isFocused = true;
+
+  if (isMuted) return;
+
+  if (!musicStarted) {
+    startMusic();
+    return;
+  }
+
+  const el = getModeAudioElement(musicMode);
+  if (el.paused) {
+    el.play().catch(() => {});
+  }
+  fadeAudio(el, getTargetVolumeForMode(musicMode), 1600);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    handleFocusLost();
+  } else {
+    handleFocusGained();
+  }
+});
+
+window.addEventListener("blur", handleFocusLost);
+window.addEventListener("focus", handleFocusGained);
+
 audioA.addEventListener("ended", () => {
-  if (musicMode === "background") startBackgroundTrack();
+  if (musicMode === "background" && activeAudio === audioA && isFocused) startBackgroundTrack();
 });
 
 audioB.addEventListener("ended", () => {
-  if (musicMode === "background") startBackgroundTrack();
+  if (musicMode === "background" && activeAudio === audioB && isFocused) startBackgroundTrack();
 });
 
 function firstInteraction() {
-  startMusic();
-
-  document.removeEventListener("click", firstInteraction);
-  document.removeEventListener("keydown", firstInteraction);
-  document.removeEventListener("touchstart", firstInteraction);
+  if (!document.hidden) {
+    isFocused = true;
+    startMusic();
+  }
 }
 
-document.addEventListener("click", firstInteraction);
-document.addEventListener("keydown", firstInteraction);
-document.addEventListener("touchstart", firstInteraction, { passive: true });
+document.addEventListener("click", firstInteraction, { once: true });
+document.addEventListener("keydown", firstInteraction, { once: true });
+document.addEventListener("touchstart", firstInteraction, { passive: true, once: true });
 
 
 /* SNOW GENERATOR */
